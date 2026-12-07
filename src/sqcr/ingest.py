@@ -33,17 +33,18 @@ CANONICAL = [
     "temp_c", "rh_pct", "u_ms", "v_ms", "wspd_ms", "wdir_deg", "q_p", "q_t", "q_rh",
 ]
 
-# ESC column order (21 columns) and their missing-value codes.
+# ESC column order (21 columns) and missing-value codes, per the EOL ESC readme.
+# w_ms is the ascent rate.
 ESC_COLUMNS = [
     "time_s", "pressure_hpa", "temp_c", "dewpt_c", "rh_pct", "u_ms", "v_ms",
-    "wspd_ms", "wdir_deg", "w_ms", "lon", "lat", "elev_deg", "azi_deg", "height_m",
+    "wspd_ms", "wdir_deg", "w_ms", "lon", "lat", "elev_deg", "range_m", "height_m",
     "q_p", "q_t", "q_rh", "q_u", "q_v", "q_dz",
 ]
 ESC_MISSING = {
     "time_s": 9999.0, "pressure_hpa": 9999.0, "temp_c": 999.0, "dewpt_c": 999.0,
     "rh_pct": 999.0, "u_ms": 9999.0, "v_ms": 9999.0, "wspd_ms": 999.0,
-    "wdir_deg": 999.0, "w_ms": 99.0, "lon": 9999.0, "lat": 999.0,
-    "elev_deg": 999.0, "azi_deg": 999.0, "height_m": 99999.0,
+    "wdir_deg": 999.0, "w_ms": 999.0, "lon": 9999.0, "lat": 999.0,
+    "elev_deg": 999.0, "range_m": 999.0, "height_m": 99999.0,
 }
 # ESC QC flags: 1 good, 2 questionable, 3 bad, 4 estimated, 9 missing, 99 unchecked.
 ESC_FLAG_MISSING = 9.0
@@ -262,8 +263,13 @@ def discover(target: str | Path) -> list[Path]:
     files = [p for p in sorted(target.rglob("*")) if p.is_file() and not p.name.startswith(".")]
     keep = []
     for p in files:
-        if p.suffix.lower() in NC_SUFFIXES or p.suffix.lower() in {".cls", ".esc", ".txt", ""}:
+        suffix = p.suffix.lower()
+        if suffix in NC_SUFFIXES:
             keep.append(p)
+        elif suffix in {".cls", ".esc", ".txt", ""}:
+            with p.open("r", errors="replace") as fh:  # sniff: ESC starts with "Data Type:"
+                if fh.readline().startswith("Data Type:"):
+                    keep.append(p)
     return keep
 
 

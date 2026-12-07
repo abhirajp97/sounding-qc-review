@@ -8,7 +8,7 @@ The central question is whether a temperature jump is a **sensor fault** (one sa
 
 ## Roadmap
 
-1. Ingest and audit flights (code and tests done; real-data check waiting on the SNOWIE download)
+1. Ingest and audit flights ✅ (all 34 SNOWIE soundings: 10 s cadence, no gaps, full T/RH coverage)
 2. Reproducible benchmark with injected spikes, stuck readings and temporary offsets, split by launch day
 3. Three detectors compared at a fixed review budget: a threshold baseline, a robust median/MAD detector, and an Isolation Forest challenger
 4. Validation on real observations, plus an external check against archive QC flags (CHEESEHEAD)
@@ -20,6 +20,7 @@ The central question is whether a temperature jump is a **sensor fault** (one sa
 The data is the **SNOWIE: UIUC Mobile Radiosonde Data, Version 1.0**: 34 quality-controlled soundings released from 8 January to 9 March 2017 in the Payette Basin, Idaho.
 
 - Dataset page: https://data.eol.ucar.edu/dataset/534.026
+- Format: ESC ASCII, 10 s resolution, one file per day (21 files, 34 soundings), with NCAR/EOL QC flags per sample. The dataset readme notes one known sensor issue: wet-bulbing near 540 hPa on 2017-03-09 13:30 UTC.
 - Citation: UIUC (2017). *SNOWIE: UIUC Mobile Radiosonde Data. Version 1.0.* UCAR/NCAR – Earth Observing Laboratory. https://doi.org/10.5065/D6MS3RHD
 
 The raw files are covered by the [UCAR terms of use](https://www.ucar.edu/terms-of-use), so they are not included in this repo. To get them:
