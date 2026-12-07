@@ -1,0 +1,13 @@
+method,fault_type,n_events,n_found,recall
+A_baseline,offset,35,0,0.0
+A_baseline,spike,50,10,0.2
+A_baseline,stuck,43,36,0.837
+B_robust,offset,35,5,0.143
+B_robust,spike,50,14,0.28
+B_robust,stuck,43,35,0.814
+C_iforest,offset,35,1,0.029
+C_iforest,spike,50,8,0.16
+C_iforest,stuck,43,11,0.256
+C_iforest_no_context,offset,35,1,0.029
+C_iforest_no_context,spike,50,3,0.06
+C_iforest_no_context,stuck,43,26,0.605

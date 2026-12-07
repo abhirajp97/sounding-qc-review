@@ -1,0 +1,122 @@
+seed: 20170108
+budget_alerts_per_flight: 2.0
+n_copies: 4
+injection:
+  events_per_channel: 2
+  margin: 12
+  spike_magnitude:
+    temp_c:
+    - 0.15
+    - 3.0
+    rh_pct:
+    - 0.5
+    - 20.0
+  spike_len_probs:
+  - 0.8
+  - 0.2
+  offset_magnitude:
+    temp_c:
+    - 0.15
+    - 2.5
+    rh_pct:
+    - 1.0
+    - 15.0
+  offset_len:
+  - 3
+  - 18
+  stuck_len:
+  - 3
+  - 24
+  severity_bins:
+  - 3.0
+  - 8.0
+methods:
+  A_baseline:
+    threshold: 1.3
+    validation_alerts_per_flight: 2.0
+    params:
+      rate_per_s:
+        temp_c: 0.1
+        rh_pct: 1.0
+      repeat_s:
+        temp_c: 60.0
+        rh_pct: 60.0
+  B_robust:
+    threshold: 1.0
+    validation_alerts_per_flight: 1.857
+    params:
+      spike_window: 9
+      scale_window: 21
+      spike_min_z: 2.5
+      stuck_min_len: 3
+      stuck_gradient_window: 30
+      stuck_time_scale_s: 600.0
+      shift_min_len: 3
+      shift_max_len: 30
+      shift_context: 8
+      jump_min_z: 2.5
+      companion_jump_z: 3.0
+      launch_window_s: 60.0
+      calibration:
+        flights: 20
+        candidates:
+          rh_pct/shift/flight: 104
+          rh_pct/shift/launch: 2
+          rh_pct/spike/flight: 99
+          rh_pct/spike/launch: 16
+          rh_pct/stuck/flight: 145
+          temp_c/shift/flight: 33
+          temp_c/spike/flight: 69
+          temp_c/spike/launch: 18
+          temp_c/stuck/flight: 198
+          temp_c/stuck/launch: 4
+  C_iforest:
+    threshold: 0.09691
+    validation_alerts_per_flight: 1.857
+    params:
+      use_context: true
+      features:
+      - residual
+      - variability
+      - run_length
+      - jump
+      - dz_rate
+      - dp_rate
+      - comp_residual
+      - comp_jump
+      n_estimators: 300
+      seed: 20170108
+      candidate_quantile: 0.95
+      candidate_threshold:
+        temp_c: 0.5366899709625624
+        rh_pct: 0.5316723995355648
+      calibration:
+        flights: 20
+        candidates:
+          rh_pct/flight: 45
+          rh_pct/launch: 11
+          temp_c/flight: 39
+          temp_c/launch: 11
+  C_iforest_no_context:
+    threshold: 0.30103
+    validation_alerts_per_flight: 2.0
+    params:
+      use_context: false
+      features:
+      - residual
+      - variability
+      - run_length
+      - jump
+      n_estimators: 300
+      seed: 20170108
+      candidate_quantile: 0.95
+      candidate_threshold:
+        temp_c: 0.6002354183839124
+        rh_pct: 0.5594217969190723
+      calibration:
+        flights: 20
+        candidates:
+          rh_pct/flight: 68
+          rh_pct/launch: 12
+          temp_c/flight: 86
+          temp_c/launch: 20

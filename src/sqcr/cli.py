@@ -51,5 +51,26 @@ def audit(
     typer.echo(f"\n{len(flights)} flights from {inv['source_file'].nunique()} files -> {inv_path}")
 
 
+@app.command()
+def benchmark(
+    data: Path = typer.Argument(Path("data/snowie"), help="Folder of original soundings."),
+    out: Path = typer.Option(Path("results/benchmark"), help="Where results go."),
+    configs: Path = typer.Option(Path("configs"), help="Where split.yaml and frozen.yaml go."),
+    seed: int = typer.Option(20170108, help="Seed for the split, injections and models."),
+    copies: int = typer.Option(4, help="Injected copies per validation/test flight."),
+    budget: float = typer.Option(2.0, help="Alerts per unmodified validation flight."),
+    extra_seeds: str = typer.Option("", help="Comma-separated seeds to repeat the protocol with, e.g. 1,2,3,4,5"),
+) -> None:
+    """Split by launch day, inject faults, fit, calibrate, freeze, score test."""
+    from .benchmark import run, run_seeds
+
+    res = run(data, out, configs, seed=seed, n_copies=copies, budget=budget, log=typer.echo)
+    typer.echo(f"labels digest {res['labels_digest']}  frozen digest {res['frozen_digest']}")
+    if extra_seeds:
+        seeds = [int(s) for s in extra_seeds.split(",") if s.strip()]
+        typer.echo(f"\nrepeating with seeds {seeds}")
+        run_seeds(data, seeds, out / "seeds", n_copies=copies, budget=budget, log=typer.echo)
+
+
 if __name__ == "__main__":
     app()

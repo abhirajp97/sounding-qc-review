@@ -97,3 +97,26 @@ def netcdf_sounding(tmp_path: Path) -> Path:
     out = tmp_path / "sounding.nc"
     ds.to_netcdf(out)
     return out
+
+
+def make_flight(seed: int = 0, n: int = 400, inversion: bool = False, gap: tuple[int, int] | None = None,
+                fid: str | None = None):
+    """Canonical flight DataFrame (as ingest produces) for detector tests."""
+    import pandas as pd
+
+    from sqcr.ingest import _finish
+
+    t, z, p, temp, rh = synth_profile(n, dt=10.0, seed=seed, inversion=inversion)
+    z = 800.0 + 4.5 * t
+    rng = np.random.default_rng(seed + 100)
+    rh = np.clip(70 + 10 * np.sin(t / 900.0) + rng.normal(0, 0.8, n), 1, 99)
+    df = pd.DataFrame({"time_s": t, "height_m": z, "pressure_hpa": 920 * np.exp(-(z - 800) / 8000),
+                       "temp_c": np.round(temp, 1), "rh_pct": np.round(rh, 1)})
+    if gap:
+        df = df.drop(index=range(*gap)).reset_index(drop=True)
+    return _finish(df, "synthetic.cls", fid or f"synth{seed}")
+
+
+@pytest.fixture
+def flights():
+    return [make_flight(s) for s in range(6)]

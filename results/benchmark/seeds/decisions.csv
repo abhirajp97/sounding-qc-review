@@ -1,0 +1,9 @@
+seed,events_found_by_C_not_B,distinct_flights_with_extra_finds,C_to_B_test_burden_ratio,rule,ship_ml_ranker,default_method
+1,8,5,0.85,ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden,True,C_iforest
+2,9,5,1.0,ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden,True,C_iforest
+3,2,2,0.93,ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden,False,B_robust
+4,6,5,0.5,ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden,True,C_iforest
+5,0,0,0.41,ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden,False,B_robust
+6,3,3,2.12,ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden,False,B_robust
+7,2,1,0.41,ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden,False,B_robust
+8,5,5,1.23,ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden,True,C_iforest

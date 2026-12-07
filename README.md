@@ -9,11 +9,28 @@ The central question is whether a temperature jump is a **sensor fault** (one sa
 ## Roadmap
 
 1. Ingest and audit flights ✅ (all 34 SNOWIE soundings: 10 s cadence, no gaps, full T/RH coverage)
-2. Reproducible benchmark with injected spikes, stuck readings and temporary offsets, split by launch day
-3. Three detectors compared at a fixed review budget: a threshold baseline, a robust median/MAD detector, and an Isolation Forest challenger
+2. Reproducible benchmark with injected spikes, stuck readings and temporary offsets, split by launch day ✅
+3. Three detectors compared at a fixed review budget: a threshold baseline, a robust median/MAD detector, and an Isolation Forest challenger ✅ ([results](results/benchmark/results.md), [across 9 splits](results/benchmark/seeds/README.md))
 4. Validation on real observations, plus an external check against archive QC flags (CHEESEHEAD)
 5. Packaged review command, per-flight HTML report, and reproducible results
 6. **Transfer test on WindBorne MST-2.** Conventional radiosondes only go up; WindBorne balloons ascend, descend and hold altitude for long periods. The question is whether a detector frozen on SNOWIE mistakes normal flight behaviour for a sensor fault. For example, a temperature that barely changes while the balloon holds altitude is not the same evidence as one that stays identical through a long descent. The unchanged detector will be run and alerts per flight-hour reported separately for ascent, descent and level flight, with one alert worked through using the surrounding measurements. MST-2 observations are already quality-controlled by WindBorne, so an alert there means "worth inspecting", not "sensor failure". The observations will not be redistributed; only aggregate results (and attributed figures, where permitted) will appear here.
+
+## Results so far (milestone 3)
+
+At a budget of 2 alerts per unmodified flight, averaged over 8 independent day splits and injections:
+
+| Method | Injected faults found (test) | Alerts per unmodified test flight |
+|---|---|---|
+| A: fixed thresholds | 37 % (27–46 %) | 1.9 |
+| **B: robust median/MAD, rarity-calibrated** | **41 % (35–46 %)** | **1.6** |
+| C: Isolation Forest | 14 % (7–21 %) | 1.4 |
+| C without height/pressure/other-channel features | 22 % (16–28 %) | 1.7 |
+
+- **B is the default.** The ML challenger never met the ship rule (extra finds on at least 3 flights at comparable burden) on any split.
+- **Context hurt C.** On SNOWIE every flight is a climb, so height and pressure rates mostly encode ascent-rate wobble, and the other channel's features echo one event onto both channels.
+- **B's main gain over A is temporary offsets.** A finds none, because its fixed-rate rule sees only the two edges.
+- **Subtle faults are missed by every method.** These are faults smaller than about 3× the local sample-to-sample variability.
+- **Launch transients dominate alerts on unmodified flights.** These are large changes in the first 30 s while the sensor settles. B and C therefore judge rarity separately for the first minute and the rest of the flight.
 
 ## Data
 
