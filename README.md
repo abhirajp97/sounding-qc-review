@@ -1,0 +1,36 @@
+# sounding-qc-review
+
+An offline tool that helps a reviewer decide which parts of a weather balloon flight deserve a second look. It flags suspicious stretches of the temperature and relative-humidity readings, ranks them, shows the surrounding measurements, and explains why each one was flagged. The original observations are never modified.
+
+The central question is whether a temperature jump is a **sensor fault** (one sample jumps and immediately returns) or **real atmosphere** (the balloon warms steadily as it climbs through a layer). The tool is built around giving the reviewer the timing, altitude change and neighbouring readings needed to tell the two apart.
+
+> Status: work in progress. Milestone 1 (ingest and audit) is done. Detectors, benchmark and HTML reports are coming next.
+
+## Data
+
+The data is the **SNOWIE: UIUC Mobile Radiosonde Data, Version 1.0**: 34 quality-controlled soundings released from 8 January to 9 March 2017 in the Payette Basin, Idaho.
+
+- Dataset page: https://data.eol.ucar.edu/dataset/534.026
+- Citation: UIUC (2017). *SNOWIE: UIUC Mobile Radiosonde Data. Version 1.0.* UCAR/NCAR – Earth Observing Laboratory. https://doi.org/10.5065/D6MS3RHD
+
+The raw files are covered by the [UCAR terms of use](https://www.ucar.edu/terms-of-use), so they are not included in this repo. To get them:
+
+1. Sign in (free account) on the EOL data archive and open the dataset page above.
+2. Order or download the data files. Either the default ESC ASCII format or NetCDF works.
+3. Unpack them into `data/snowie/`.
+
+## Quick start
+
+```bash
+uv sync
+uv run sqcr audit data/snowie            # inventory of every flight + aligned plot of the first
+uv run pytest
+```
+
+`sqcr audit` writes `out/audit/inventory.csv`. For each flight it records cadence, gaps, duplicate timestamps, time reversals, channel coverage and the share of archive QC flags. It also writes an aligned temperature / RH / height / pressure plot.
+
+## Design notes
+
+- **Provenance.** Every row keeps `flight_id`, `source_file` and `orig_idx` (its position in the source sounding), so any alert can be traced back to the original observation.
+- **Gaps.** Flights are split into segments wherever the time step exceeds 5× the median cadence (minimum 10 s). Detectors work within segments, so no flag can cross a gap.
+- **Formats.** One canonical table is produced from either ESC ASCII (several soundings per file supported) or NetCDF (variables found by name, `standard_name` or units, with K → °C and Pa → hPa conversion).

@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# raw archive data (UCAR terms; download per README)
+data/
+out/
+*.docx
+.DS_Store
+.pytest_cache/
