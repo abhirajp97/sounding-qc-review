@@ -4,11 +4,11 @@ An offline tool that helps a reviewer decide which parts of a weather balloon fl
 
 The central question is whether a temperature jump is a **sensor fault** (one sample jumps and immediately returns) or **real atmosphere** (the balloon warms steadily as it climbs through a layer). The tool is built around giving the reviewer the timing, altitude change and neighbouring readings needed to tell the two apart.
 
-> Status: work in progress. Milestone 1 (ingest and audit) is done; see the roadmap below.
+> Status: work in progress. See the roadmap below.
 
 ## Roadmap
 
-1. Ingest and audit flights ✅
+1. Ingest and audit flights (code and tests done; real-data check waiting on the SNOWIE download)
 2. Reproducible benchmark with injected spikes, stuck readings and temporary offsets, split by launch day
 3. Three detectors compared at a fixed review budget: a threshold baseline, a robust median/MAD detector, and an Isolation Forest challenger
 4. Validation on real observations, plus an external check against archive QC flags (CHEESEHEAD)
