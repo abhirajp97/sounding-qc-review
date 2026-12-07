@@ -92,12 +92,23 @@ class RarityCalibrator:
     def __call__(self, key: tuple, raw: float) -> float:
         n = max(self.n_flights, 1)
         ref = self.ref.get(key)
-        if ref is None or len(ref) == 0:
-            return float(np.log10(2 * n))
+        if ref is None or len(ref) == 0:  # never seen in training: rarer than 1 per 2n flights, keep raw order
+            return float(np.log10(2 * n) + np.log10(1.0 + max(raw, 0.0)))
         count_ge = len(ref) - np.searchsorted(ref, raw, side="left")
         if count_ge == 0:
             return float(-np.log10(0.5 / n) + np.log10(max(raw, 1e-9) / max(ref[-1], 1e-9)))
         return float(-np.log10(count_ge / n))
+
+    def to_dict(self) -> dict:
+        return {"flights": self.n_flights,
+                "ref": {"|".join(map(str, k)): [round(float(x), 6) for x in v] for k, v in sorted(self.ref.items())}}
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "RarityCalibrator":
+        c = cls()
+        c.n_flights = int(d["flights"])
+        c.ref = {tuple(k.split("|")): np.asarray(v, dtype=float) for k, v in d["ref"].items()}
+        return c
 
     def summary(self) -> dict:
         return {"flights": self.n_flights, "candidates": {"/".join(map(str, k)): int(len(v)) for k, v in sorted(self.ref.items())}}

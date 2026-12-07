@@ -52,6 +52,22 @@ def audit(
 
 
 @app.command()
+def review(
+    target: Path = typer.Argument(..., help="A sounding file or a folder of them."),
+    out: Path = typer.Option(Path("out/review"), help="Output folder for CSVs and HTML reports."),
+    model: Path = typer.Option(Path("configs/model_B_robust.json"), help="Frozen model from `sqcr benchmark`."),
+) -> None:
+    """Rank suspicious intervals per flight: <flight>_events.csv + <flight>.html (+ index.html for a folder)."""
+    from .review import run_review
+
+    if not model.exists():
+        typer.echo(f"{model} not found. Run `sqcr benchmark` first (it freezes the model).")
+        raise typer.Exit(1)
+    idx = run_review(target, out, model, log=typer.echo)
+    typer.echo(f"\n{len(idx)} flights reviewed -> {out}")
+
+
+@app.command()
 def benchmark(
     data: Path = typer.Argument(Path("data/snowie"), help="Folder of original soundings."),
     out: Path = typer.Option(Path("results/benchmark"), help="Where results go."),
@@ -70,6 +86,18 @@ def benchmark(
         seeds = [int(s) for s in extra_seeds.split(",") if s.strip()]
         typer.echo(f"\nrepeating with seeds {seeds}")
         run_seeds(data, seeds, out / "seeds", n_copies=copies, budget=budget, log=typer.echo)
+
+
+@app.command("compare-flags")
+def compare_flags(
+    data: Path = typer.Argument(Path("data/snowie"), help="Soundings with archive QC flags."),
+    model: Path = typer.Option(Path("configs/model_B_robust.json"), help="Frozen model."),
+    out: Path = typer.Option(Path("results/archive_flags"), help="Output folder."),
+) -> None:
+    """Count agreement between frozen-model alerts and the archive's own QC flags (no retuning)."""
+    from .archive_check import write
+
+    write(data, model, out, log=typer.echo)
 
 
 if __name__ == "__main__":

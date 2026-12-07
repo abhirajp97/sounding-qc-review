@@ -17,9 +17,9 @@ channel overlaps it with IoU >= 0.5 (one-to-one).
 | method | threshold | val_alerts_per_flight | val_recall | test_alerts_per_original_flight | test_events | test_found | test_recall | test_near_misses |
 |---|---|---|---|---|---|---|---|---|
 | A_baseline | 1.2 | 2.0 | 0.305 | 2.57 | 110 | 39 | 0.355 | 6 |
-| B_robust | 0.653213 | 1.667 | 0.422 | 2.0 | 110 | 45 | 0.409 | 7 |
-| C_iforest | 0.30103 | 2.0 | 0.086 | 1.86 | 110 | 8 | 0.073 | 29 |
-| C_iforest_no_context | 0.477121 | 2.0 | 0.242 | 1.71 | 110 | 20 | 0.182 | 34 |
+| B_robust | 0.556303 | 1.778 | 0.445 | 2.0 | 110 | 45 | 0.409 | 10 |
+| C_iforest | 0.352183 | 1.889 | 0.07 | 1.57 | 110 | 8 | 0.073 | 28 |
+| C_iforest_no_context | 0.477121 | 1.889 | 0.227 | 2.0 | 110 | 19 | 0.173 | 32 |
 
 "Test alerts per original flight" is the actual review burden on unmodified test flights, which
 can differ from the validation budget.
@@ -36,8 +36,8 @@ Severity = injected displacement / local sample-to-sample variability (subtle < 
 | spike | moderate | 0.167 | 0.417 | 0.083 | 0.167 | 12 |
 | spike | obvious | 0.75 | 0.75 | 0.5 | 0.125 | 8 |
 | spike | subtle | 0.0 | 0.0 | 0.0 | 0.0 | 16 |
-| stuck | moderate | 0.5 | 0.625 | 0.062 | 0.188 | 16 |
-| stuck | obvious | 0.905 | 0.905 | 0.095 | 0.619 | 21 |
+| stuck | moderate | 0.5 | 0.688 | 0.0 | 0.188 | 16 |
+| stuck | obvious | 0.905 | 0.857 | 0.143 | 0.571 | 21 |
 | stuck | subtle | 0.333 | 0.333 | 0.0 | 0.0 | 6 |
 
 ## What the alerts on unmodified test flights sit on
@@ -49,9 +49,9 @@ questionable/bad. These are not counted as false positives: unmodified data is n
 | method | alerts | launch_transient | near_inversion | near_rh_boundary | archive_flagged |
 |---|---|---|---|---|---|
 | A_baseline | 18 | 2 | 10 | 7 | 0 |
-| B_robust | 14 | 4 | 3 | 5 | 1 |
-| C_iforest | 13 | 6 | 2 | 7 | 2 |
-| C_iforest_no_context | 12 | 2 | 3 | 6 | 2 |
+| B_robust | 14 | 4 | 4 | 5 | 1 |
+| C_iforest | 11 | 3 | 2 | 7 | 2 |
+| C_iforest_no_context | 14 | 3 | 4 | 8 | 2 |
 
 ## Near misses (test, IoU between 0 and 0.5)
 
@@ -63,24 +63,24 @@ questionable/bad. These are not counted as false positives: unmodified data is n
 | A_baseline | 201702182130_a1d180~c1~rh_pct~1 | offset | obvious | 322 | 334 | 0.07692307692307693 |
 | A_baseline | 201701222000_f8a3e3~c2~temp_c~1 | offset | moderate | 323 | 340 | 0.05555555555555555 |
 | A_baseline | 201702201400_690aa6~c3~temp_c~0 | offset | obvious | 95 | 112 | 0.05555555555555555 |
+| B_robust | 201701222000_f8a3e3~c3~rh_pct~1 | stuck | obvious | 141 | 158 | 0.3673469387755102 |
 | B_robust | 201702201715_0e349e~c3~temp_c~1 | stuck | obvious | 31 | 45 | 0.36585365853658536 |
 | B_robust | 201702201400_690aa6~c1~temp_c~1 | spike | obvious | 19 | 20 | 0.3333333333333333 |
 | B_robust | 201702201400_690aa6~c3~temp_c~1 | spike | obvious | 140 | 141 | 0.3333333333333333 |
 | B_robust | 201702182130_a1d180~c0~temp_c~1 | stuck | moderate | 162 | 172 | 0.3055555555555556 |
 | B_robust | 201702162300_af45aa~c3~temp_c~1 | stuck | obvious | 82 | 92 | 0.2894736842105263 |
-| B_robust | 201702162300_af45aa~c0~temp_c~1 | spike | subtle | 364 | 364 | 0.037037037037037035 |
+| B_robust | 201703091330_23038b~c0~temp_c~1 | offset | moderate | 347 | 350 | 0.18181818181818182 |
+| B_robust | 201702201400_690aa6~c3~temp_c~0 | offset | obvious | 95 | 112 | 0.05555555555555555 |
 | B_robust | 201702201715_0e349e~c3~temp_c~0 | spike | moderate | 67 | 67 | 0.024390243902439025 |
-| C_iforest | 201702201715_0e349e~c3~temp_c~1 | stuck | obvious | 31 | 45 | 0.47058823529411764 |
+| B_robust | 201702162300_af45aa~c0~temp_c~1 | spike | subtle | 364 | 364 | 0.02040816326530612 |
+| C_iforest | 201703092000_a0228b~c3~temp_c~1 | stuck | obvious | 19 | 23 | 0.4 |
 | C_iforest | 201701222000_f8a3e3~c2~rh_pct~1 | spike | obvious | 181 | 181 | 0.3333333333333333 |
 | C_iforest | 201702201715_0e349e~c1~temp_c~0 | spike | obvious | 15 | 15 | 0.3333333333333333 |
 | C_iforest | 201702201715_0e349e~c3~rh_pct~1 | spike | moderate | 97 | 98 | 0.3333333333333333 |
-| C_iforest | 201702201400_690aa6~c1~temp_c~1 | spike | obvious | 19 | 20 | 0.2857142857142857 |
-| C_iforest | 201701222000_f8a3e3~c1~temp_c~0 | offset | obvious | 241 | 247 | 0.2222222222222222 |
-| C_iforest | 201702201400_690aa6~c3~rh_pct~1 | stuck | obvious | 40 | 57 | 0.21052631578947367 |
 
 ## Ship decision for the ML challenger
 
 | events_found_by_C_not_B | distinct_flights_with_extra_finds | C_to_B_test_burden_ratio | rule | ship_ml_ranker | default_method |
 |---|---|---|---|---|---|
-| 2 | 2 | 0.93 | ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden | False | B_robust |
+| 2 | 2 | 0.79 | ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden | False | B_robust |
 

@@ -4,10 +4,10 @@ A_baseline,spike,41,7,0.171
 A_baseline,stuck,39,33,0.846
 B_robust,offset,32,3,0.094
 B_robust,spike,41,7,0.171
-B_robust,stuck,39,29,0.744
+B_robust,stuck,39,28,0.718
 C_iforest,offset,32,0,0.0
 C_iforest,spike,41,10,0.244
-C_iforest,stuck,39,14,0.359
+C_iforest,stuck,39,7,0.179
 C_iforest_no_context,offset,32,2,0.062
 C_iforest_no_context,spike,41,5,0.122
 C_iforest_no_context,stuck,39,24,0.615

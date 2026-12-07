@@ -34,6 +34,7 @@ methods:
   A_baseline:
     threshold: 1.2
     validation_alerts_per_flight: 2.0
+    list_threshold: 0.71
     params:
       rate_per_s:
         temp_c: 0.1
@@ -43,7 +44,8 @@ methods:
         rh_pct: 60.0
   B_robust:
     threshold: 0.778151
-    validation_alerts_per_flight: 1.875
+    validation_alerts_per_flight: 1.75
+    list_threshold: -0.335792
     params:
       spike_window: 9
       scale_window: 21
@@ -62,18 +64,19 @@ methods:
         candidates:
           rh_pct/shift/flight: 84
           rh_pct/shift/launch: 2
-          rh_pct/spike/flight: 78
-          rh_pct/spike/launch: 13
+          rh_pct/spike/flight: 77
+          rh_pct/spike/launch: 12
           rh_pct/stuck/flight: 163
           temp_c/shift/flight: 41
           temp_c/shift/launch: 1
-          temp_c/spike/flight: 70
-          temp_c/spike/launch: 19
+          temp_c/spike/flight: 66
+          temp_c/spike/launch: 16
           temp_c/stuck/flight: 197
           temp_c/stuck/launch: 4
   C_iforest:
-    threshold: 0.30103
-    validation_alerts_per_flight: 2.0
+    threshold: 0.653213
+    validation_alerts_per_flight: 1.5
+    list_threshold: -0.346787
     params:
       use_context: true
       features:
@@ -89,18 +92,19 @@ methods:
       seed: 8
       candidate_quantile: 0.95
       candidate_threshold:
-        temp_c: 0.5326556243987408
-        rh_pct: 0.5309526526292616
+        temp_c: 0.5314250616457505
+        rh_pct: 0.5293289080226792
       calibration:
         flights: 18
         candidates:
           rh_pct/flight: 41
-          rh_pct/launch: 10
-          temp_c/flight: 45
+          rh_pct/launch: 8
+          temp_c/flight: 42
           temp_c/launch: 8
   C_iforest_no_context:
-    threshold: 0.30103
-    validation_alerts_per_flight: 2.0
+    threshold: 0.410174
+    validation_alerts_per_flight: 1.75
+    list_threshold: -0.69897
     params:
       use_context: false
       features:
@@ -112,12 +116,12 @@ methods:
       seed: 8
       candidate_quantile: 0.95
       candidate_threshold:
-        temp_c: 0.6072569141684993
-        rh_pct: 0.547661896710951
+        temp_c: 0.6086403675468904
+        rh_pct: 0.5526878212334174
       calibration:
         flights: 18
         candidates:
-          rh_pct/flight: 56
-          rh_pct/launch: 11
-          temp_c/flight: 86
-          temp_c/launch: 16
+          rh_pct/flight: 60
+          rh_pct/launch: 9
+          temp_c/flight: 93
+          temp_c/launch: 12

@@ -30,6 +30,13 @@ class Baseline(Detector):
     def params(self):
         return {"rate_per_s": self.rate_per_s, "repeat_s": self.repeat_s}
 
+    def to_dict(self) -> dict:
+        return {"method": self.name, "params": self.params()}
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "Baseline":
+        return cls(**d["params"])
+
     def _segment(self, df, idx, channel):
         x = df[channel].to_numpy(dtype=float)[idx]
         t = df["time_s"].to_numpy(dtype=float)[idx]

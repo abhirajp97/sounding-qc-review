@@ -69,3 +69,29 @@ def diff_scale(x: np.ndarray, prec: float, w: int = 21) -> np.ndarray:
     s = MAD_K * rolling_mad(np.diff(x), w)
     s = np.r_[s[:1], s]  # align differences to samples
     return np.maximum(np.nan_to_num(s, nan=prec), prec)
+
+
+def robust_baseline(x: np.ndarray, w: int = 9) -> np.ndarray:
+    """Centred running median, with a robust line at the ends.
+
+    A centred median window is clipped at the start and end of a segment, so
+    on a steady trend (e.g. -6.5 K/km while climbing) it lags and the first
+    and last few samples look displaced. Within half a window of either end
+    the baseline is instead a Theil-Sen line fitted to the first/last ``w``
+    samples, which follows the trend and still ignores one or two outliers.
+    """
+    from scipy.stats import theilslopes
+
+    n = len(x)
+    base = np.array(rolling_median(x, w), dtype=float)  # writable copy
+    h = w // 2
+    if n < w or h == 0:
+        return base
+    i = np.arange(n, dtype=float)
+    for sl, edge in ((slice(0, w), slice(0, h)), (slice(n - w, n), slice(n - h, n))):
+        xi, yi = i[sl], x[sl]
+        ok = np.isfinite(yi)
+        if ok.sum() >= 3:
+            slope, icept, _, _ = theilslopes(yi[ok], xi[ok])
+            base[edge] = icept + slope * i[edge]
+    return base

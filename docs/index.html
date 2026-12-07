@@ -1,0 +1,65 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content='width=device-width,initial-scale=1'><title>sounding-qc-review · example reports</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14181f;--mute:#5b6472;--line:#e3e6eb;--grid:#eef0f3;
+--t:#c2410c;--t-soft:rgba(194,65,12,.13);--rh:#1d4ed8;--rh-soft:rgba(29,78,216,.12);--hl:#fff4d6;--acc:#0f766e}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1217;--card:#171b22;--ink:#e7eaf0;--mute:#9aa3b2;--line:#2a313c;
+--grid:#222832;--t:#fb923c;--t-soft:rgba(251,146,60,.16);--rh:#60a5fa;--rh-soft:rgba(96,165,250,.16);--hl:#3a3220;--acc:#2dd4bf}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+header.top{display:flex;gap:24px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;padding:22px 28px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{margin:2px 0 4px;font-size:22px;font-weight:650}
+h2{margin:0;font-size:15px;font-weight:650}
+.sub{margin:0;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;margin:0}
+.facts div{display:flex;flex-direction:column}.facts dt{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.facts dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600}
+main{padding:18px 28px;display:flex;flex-direction:column;gap:18px;max-width:1500px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.legend{color:var(--mute);font-size:12px;display:flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px;margin-left:8px}.sw.t{background:var(--t-soft);border:1px solid var(--t)}.sw.rh{background:var(--rh-soft);border:1px solid var(--rh)}
+.hint{margin-left:12px}
+.cols{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:18px;align-items:start}
+@media (max-width:900px){.cols{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,auto)}}
+.list ol{list-style:none;margin:0;padding:0;max-height:760px;overflow:auto}
+.list li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;cursor:pointer}
+.list li:hover{border-color:var(--mute)}.list li.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.list li.below{opacity:.72}
+.ev-top{display:flex;justify-content:space-between;gap:8px}.ev-rank{color:var(--mute);font-variant-numeric:tabular-nums}
+.ev-meta{color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid currentColor;margin-right:4px}
+.pill.temp_c{color:var(--t)}.pill.rh_pct{color:var(--rh)}.pill.kind{color:var(--ink);border-color:var(--line);background:var(--bg)}
+.pill.review,.pill.unclassified{color:#a16207}
+.note{color:var(--mute);font-size:12px;margin:0 0 8px}
+.toggle{font-size:12px;color:var(--mute);cursor:pointer}
+.detail h3{margin:0 0 2px;font-size:17px}.detail .why{margin:4px 0 10px}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.kv div{background:var(--bg);border-radius:6px;padding:6px 8px}.kv dt{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.kv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.help{color:var(--mute);font-size:13px;border-left:3px solid var(--line);padding-left:10px;margin:8px 0}
+.empty{color:var(--mute)}
+table.grid{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.grid th,table.grid td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.grid th{color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--card)}
+table.grid td.num,table.grid th.num{text-align:right}
+table.grid tr.trig td{background:var(--hl)}table.grid td.focus{font-weight:700}
+.tablewrap{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+details summary{cursor:pointer;color:var(--mute);margin-top:10px}
+pre{background:var(--bg);padding:8px;border-radius:6px;overflow:auto;font-size:12px}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;font-variant-numeric:tabular-nums;display:none;z-index:5}
+footer{color:var(--mute);font-size:12px;padding:6px 28px 28px;max-width:1500px;margin:0 auto}
+a{color:var(--acc)}
+
+.excards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.excard{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;color:var(--ink);text-decoration:none}
+.excard:hover{border-color:var(--acc)}.excard h2{margin:4px 0 6px}.excard p{color:var(--mute);margin:0 0 10px}.go{color:var(--acc);font-weight:600}
+</style></head><body>
+<header class=top><div><div class=eyebrow>sounding-qc-review</div><h1>Which parts of a weather balloon flight deserve a second look?</h1>
+<p class=sub>Example reports from the SNOWIE 2017 radiosonde campaign (Idaho). Each page is standalone and offline:
+select an event to see its time and altitude range, the original traces, the samples that triggered it and the raw rows.</p></div></header>
+<main><div class=excards><a class=excard href='reports/201701312230_d4ff29.html'><div class=eyebrow>Hardest to classify</div><h2>2017-01-31T22:30:00 UTC</h2><p>An 8.5 °C jump in about 110 m at 1.3 km. The archive flags it bad; the tool calls the cloud-top RH peak below it <i>review</i>. A valley cold-pool inversion is plausible.</p><span class=go>Open flight report →</span></a><a class=excard href='reports/201701080600_a4b870.html'><div class=eyebrow>Plausible fault</div><h2>2017-01-08T06:00:00 UTC</h2><p>RH reads 38 % at release and 76 % ten seconds later, 19 m higher. A launch transient, ranked #1.</p><span class=go>Open flight report →</span></a><a class=excard href='reports/201703071730_4c97b4.html'><div class=eyebrow>Atmospheric feature</div><h2>2017-03-07T17:30:00 UTC</h2><p>A cloud-top inversion flagged as a temperature <i>excursion</i>. The RH trace and the resumed lapse rate show it is real air.</p><span class=go>Open flight report →</span></a><a class=excard href='reports/201703091330_23038b.html'><div class=eyebrow>Known fault the tool misses</div><h2>2017-03-09T13:30:00 UTC</h2><p>Wet-bulbing near 540 hPa, documented by the archive. Nothing is flagged; see the worked failure case.</p><span class=go>Open flight report →</span></a></div>
+<p class=note>Data: UIUC (2017), <i>SNOWIE: UIUC Mobile Radiosonde Data</i>, v1.0, UCAR/NCAR Earth Observing Laboratory,
+<a href='https://doi.org/10.5065/D6MS3RHD'>doi:10.5065/D6MS3RHD</a>. Reports show original values; nothing is repaired.
+Method B (robust, rarity-calibrated), frozen config 0e8d802ddbde.</p></main></body></html>

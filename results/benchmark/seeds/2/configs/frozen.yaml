@@ -34,6 +34,7 @@ methods:
   A_baseline:
     threshold: 1.36
     validation_alerts_per_flight: 2.0
+    list_threshold: 0.71
     params:
       rate_per_s:
         temp_c: 0.1
@@ -43,7 +44,8 @@ methods:
         rh_pct: 60.0
   B_robust:
     threshold: 0.977724
-    validation_alerts_per_flight: 1.875
+    validation_alerts_per_flight: 1.75
+    list_threshold: -0.119186
     params:
       spike_window: 9
       scale_window: 21
@@ -63,16 +65,17 @@ methods:
           rh_pct/shift/flight: 97
           rh_pct/shift/launch: 1
           rh_pct/spike/flight: 88
-          rh_pct/spike/launch: 15
+          rh_pct/spike/launch: 14
           rh_pct/stuck/flight: 116
           temp_c/shift/flight: 37
-          temp_c/spike/flight: 56
-          temp_c/spike/launch: 19
+          temp_c/spike/flight: 51
+          temp_c/spike/launch: 16
           temp_c/stuck/flight: 235
           temp_c/stuck/launch: 3
   C_iforest:
-    threshold: 0.500602
+    threshold: 0.375664
     validation_alerts_per_flight: 2.0
+    list_threshold: -0.312311
     params:
       use_context: true
       features:
@@ -88,18 +91,19 @@ methods:
       seed: 2
       candidate_quantile: 0.95
       candidate_threshold:
-        temp_c: 0.5335285505471548
-        rh_pct: 0.528698418447747
+        temp_c: 0.5378682847654583
+        rh_pct: 0.5275502093483678
       calibration:
         flights: 19
         candidates:
-          rh_pct/flight: 41
-          rh_pct/launch: 10
-          temp_c/flight: 44
-          temp_c/launch: 10
+          rh_pct/flight: 39
+          rh_pct/launch: 12
+          temp_c/flight: 39
+          temp_c/launch: 9
   C_iforest_no_context:
     threshold: 0.500602
-    validation_alerts_per_flight: 1.875
+    validation_alerts_per_flight: 1.375
+    list_threshold: -0.590478
     params:
       use_context: false
       features:
@@ -111,12 +115,12 @@ methods:
       seed: 2
       candidate_quantile: 0.95
       candidate_threshold:
-        temp_c: 0.6086940088228529
-        rh_pct: 0.5485788624823207
+        temp_c: 0.6037164270617326
+        rh_pct: 0.5524024440618612
       calibration:
         flights: 19
         candidates:
-          rh_pct/flight: 57
-          rh_pct/launch: 10
-          temp_c/flight: 75
-          temp_c/launch: 19
+          rh_pct/flight: 58
+          rh_pct/launch: 12
+          temp_c/flight: 85
+          temp_c/launch: 14

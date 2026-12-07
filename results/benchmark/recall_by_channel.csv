@@ -7,7 +7,7 @@ A_baseline,temp_c,spike,12,2,0.167
 A_baseline,temp_c,stuck,19,16,0.842
 B_robust,rh_pct,offset,16,2,0.125
 B_robust,rh_pct,spike,15,5,0.333
-B_robust,rh_pct,stuck,16,14,0.875
+B_robust,rh_pct,stuck,16,15,0.938
 B_robust,temp_c,offset,15,3,0.2
 B_robust,temp_c,spike,12,2,0.167
 B_robust,temp_c,stuck,19,17,0.895
@@ -15,8 +15,8 @@ C_iforest,rh_pct,offset,16,0,0.0
 C_iforest,rh_pct,spike,15,2,0.133
 C_iforest,rh_pct,stuck,16,0,0.0
 C_iforest,temp_c,offset,15,0,0.0
-C_iforest,temp_c,spike,12,2,0.167
-C_iforest,temp_c,stuck,19,5,0.263
+C_iforest,temp_c,spike,12,3,0.25
+C_iforest,temp_c,stuck,19,3,0.158
 C_iforest_no_context,rh_pct,offset,16,0,0.0
 C_iforest_no_context,rh_pct,spike,15,2,0.133
 C_iforest_no_context,rh_pct,stuck,16,9,0.562

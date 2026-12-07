@@ -17,9 +17,9 @@ channel overlaps it with IoU >= 0.5 (one-to-one).
 | method | threshold | val_alerts_per_flight | val_recall | test_alerts_per_original_flight | test_events | test_found | test_recall | test_near_misses |
 |---|---|---|---|---|---|---|---|---|
 | A_baseline | 1.3 | 1.875 | 0.367 | 1.5 | 112 | 45 | 0.402 | 10 |
-| B_robust | 0.778151 | 1.875 | 0.469 | 1.5 | 112 | 52 | 0.464 | 10 |
-| C_iforest | 0.556303 | 1.5 | 0.086 | 0.62 | 112 | 15 | 0.134 | 25 |
-| C_iforest_no_context | 0.410174 | 2.0 | 0.258 | 1.25 | 112 | 31 | 0.277 | 23 |
+| B_robust | 0.778151 | 1.75 | 0.477 | 1.62 | 112 | 53 | 0.473 | 10 |
+| C_iforest | 0.410174 | 2.0 | 0.094 | 2.0 | 112 | 11 | 0.098 | 32 |
+| C_iforest_no_context | 0.477121 | 2.0 | 0.289 | 1.25 | 112 | 30 | 0.268 | 22 |
 
 "Test alerts per original flight" is the actual review burden on unmodified test flights, which
 can differ from the validation budget.
@@ -31,13 +31,13 @@ Severity = injected displacement / local sample-to-sample variability (subtle < 
 | fault_type | severity | A_baseline | B_robust | C_iforest | C_iforest_no_context | n_events |
 |---|---|---|---|---|---|---|
 | offset | moderate | 0.0 | 0.273 | 0.0 | 0.0 | 11 |
-| offset | obvious | 0.083 | 0.25 | 0.083 | 0.167 | 12 |
+| offset | obvious | 0.083 | 0.333 | 0.083 | 0.167 | 12 |
 | offset | subtle | 0.0 | 0.0 | 0.0 | 0.0 | 12 |
-| spike | moderate | 0.375 | 0.5 | 0.125 | 0.125 | 8 |
+| spike | moderate | 0.375 | 0.5 | 0.0 | 0.125 | 8 |
 | spike | obvious | 0.5 | 0.667 | 0.25 | 0.0 | 12 |
 | spike | subtle | 0.0 | 0.0 | 0.0 | 0.0 | 14 |
-| stuck | moderate | 0.909 | 0.909 | 0.0 | 0.545 | 11 |
-| stuck | obvious | 0.885 | 0.923 | 0.385 | 0.846 | 26 |
+| stuck | moderate | 0.909 | 0.909 | 0.0 | 0.455 | 11 |
+| stuck | obvious | 0.885 | 0.923 | 0.269 | 0.846 | 26 |
 | stuck | subtle | 0.333 | 0.0 | 0.0 | 0.0 | 6 |
 
 ## What the alerts on unmodified test flights sit on
@@ -49,8 +49,8 @@ questionable/bad. These are not counted as false positives: unmodified data is n
 | method | alerts | launch_transient | near_inversion | near_rh_boundary | archive_flagged |
 |---|---|---|---|---|---|
 | A_baseline | 12 | 4 | 3 | 9 | 1 |
-| B_robust | 12 | 5 | 2 | 4 | 0 |
-| C_iforest | 5 | 2 | 2 | 3 | 0 |
+| B_robust | 13 | 5 | 4 | 6 | 0 |
+| C_iforest | 16 | 7 | 3 | 8 | 0 |
 | C_iforest_no_context | 10 | 6 | 2 | 6 | 0 |
 
 ## Near misses (test, IoU between 0 and 0.5)
@@ -82,5 +82,5 @@ questionable/bad. These are not counted as false positives: unmodified data is n
 
 | events_found_by_C_not_B | distinct_flights_with_extra_finds | C_to_B_test_burden_ratio | rule | ship_ml_ranker | default_method |
 |---|---|---|---|---|---|
-| 2 | 1 | 0.41 | ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden | False | B_robust |
+| 1 | 1 | 1.23 | ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden | False | B_robust |
 

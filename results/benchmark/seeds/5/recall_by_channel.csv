@@ -12,7 +12,7 @@ B_robust,temp_c,offset,8,2,0.25
 B_robust,temp_c,spike,20,6,0.3
 B_robust,temp_c,stuck,12,9,0.75
 C_iforest,rh_pct,offset,14,0,0.0
-C_iforest,rh_pct,spike,13,3,0.231
+C_iforest,rh_pct,spike,13,2,0.154
 C_iforest,rh_pct,stuck,13,0,0.0
 C_iforest,temp_c,offset,8,0,0.0
 C_iforest,temp_c,spike,20,6,0.3

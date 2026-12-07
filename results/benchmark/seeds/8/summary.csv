@@ -1,5 +1,5 @@
 method,threshold,val_alerts_per_flight,val_recall,test_alerts_per_original_flight,test_events,test_found,test_recall,test_near_misses
 A_baseline,1.2,2.0,0.344,2.5,128,46,0.359,9
-B_robust,0.778151,1.875,0.359,1.62,128,54,0.422,5
-C_iforest,0.30103,2.0,0.125,2.0,128,20,0.156,29
-C_iforest_no_context,0.30103,2.0,0.211,2.0,128,30,0.234,28
+B_robust,0.778151,1.75,0.359,1.62,128,54,0.422,5
+C_iforest,0.653213,1.5,0.109,0.75,128,15,0.117,21
+C_iforest_no_context,0.410174,1.75,0.203,1.75,128,28,0.219,31

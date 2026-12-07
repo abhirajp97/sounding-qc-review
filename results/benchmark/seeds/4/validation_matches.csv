@@ -150,7 +150,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201701080600_a4b870~c1~temp_c~0,201701080600_a4b870~c1,201701080600_a4b870,1,temp_c,spike,143,143,1,0.0,-1.9,0.1,19.0,obvious,validation,True,a8e312972143,spike,1.0,False,B_robust
 201701080600_a4b870~c1~temp_c~1,201701080600_a4b870~c1,201701080600_a4b870,1,temp_c,offset,85,99,15,140.0,0.4,0.1483,2.698,subtle,validation,False,,,0.0,False,B_robust
 201701080600_a4b870~c1~rh_pct~0,201701080600_a4b870~c1,201701080600_a4b870,1,rh_pct,offset,229,244,16,150.0,1.2,0.7413,1.619,subtle,validation,False,,,0.0,False,B_robust
-201701080600_a4b870~c1~rh_pct~1,201701080600_a4b870~c1,201701080600_a4b870,1,rh_pct,spike,110,111,2,10.0,10.5,0.7413,14.164,obvious,validation,True,a78807134a94,spike,1.0,False,B_robust
+201701080600_a4b870~c1~rh_pct~1,201701080600_a4b870~c1,201701080600_a4b870,1,rh_pct,spike,110,111,2,10.0,10.5,0.7413,14.164,obvious,validation,True,a78807134a94,review,1.0,False,B_robust
 201701080600_a4b870~c2~temp_c~0,201701080600_a4b870~c2,201701080600_a4b870,2,temp_c,offset,288,294,7,60.0,1.5,0.1483,10.117,obvious,validation,True,b56ab593e361,shift,1.0,False,B_robust
 201701080600_a4b870~c2~temp_c~1,201701080600_a4b870~c2,201701080600_a4b870,2,temp_c,stuck,256,271,16,150.0,3.5,0.1,35.0,obvious,validation,True,8f0502d2a5ff,stuck,0.9411764705882353,False,B_robust
 201701080600_a4b870~c2~rh_pct~0,201701080600_a4b870~c2,201701080600_a4b870,2,rh_pct,spike,265,265,1,0.0,1.1,0.593,1.855,subtle,validation,False,,,0.0,False,B_robust
@@ -178,7 +178,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201702031830_37ddae~c0~temp_c~0,201702031830_37ddae~c0,201702031830_37ddae,0,temp_c,spike,238,238,1,0.0,-0.6,0.1483,4.047,moderate,validation,False,,,0.0,False,B_robust
 201702031830_37ddae~c0~temp_c~1,201702031830_37ddae~c0,201702031830_37ddae,0,temp_c,offset,138,140,3,20.0,1.2,0.1,12.0,obvious,validation,True,0ab01d663519,shift,1.0,False,B_robust
 201702031830_37ddae~c0~rh_pct~0,201702031830_37ddae~c0,201702031830_37ddae,0,rh_pct,offset,21,37,17,160.0,-8.7,0.8896,9.78,obvious,validation,False,,,0.11764705882352941,True,B_robust
-201702031830_37ddae~c0~rh_pct~1,201702031830_37ddae~c0,201702031830_37ddae,0,rh_pct,stuck,127,136,10,90.0,5.1,0.8896,5.733,moderate,validation,True,f2d0e9896246,spike,0.7142857142857143,False,B_robust
+201702031830_37ddae~c0~rh_pct~1,201702031830_37ddae~c0,201702031830_37ddae,0,rh_pct,stuck,127,136,10,90.0,5.1,0.8896,5.733,moderate,validation,True,f2d0e9896246,review,0.7142857142857143,False,B_robust
 201702031830_37ddae~c1~temp_c~0,201702031830_37ddae~c1,201702031830_37ddae,1,temp_c,offset,344,352,9,80.0,0.7,0.1483,4.721,moderate,validation,False,,,0.0,False,B_robust
 201702031830_37ddae~c1~temp_c~1,201702031830_37ddae~c1,201702031830_37ddae,1,temp_c,stuck,174,178,5,40.0,1.2,0.1483,8.094,obvious,validation,True,5f81ef142725,stuck,0.8333333333333334,False,B_robust
 201702031830_37ddae~c1~rh_pct~0,201702031830_37ddae~c1,201702031830_37ddae,1,rh_pct,spike,223,223,1,0.0,0.8,0.7413,1.079,subtle,validation,False,,,0.0,False,B_robust
@@ -219,7 +219,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201702201715_0e349e~c2~temp_c~1,201702201715_0e349e~c2,201702201715_0e349e,2,temp_c,stuck,16,31,16,150.0,8.4,0.1483,56.657,obvious,validation,True,355a51949aa1,shift,0.5517241379310345,False,B_robust
 201702201715_0e349e~c2~rh_pct~0,201702201715_0e349e~c2,201702201715_0e349e,2,rh_pct,offset,18,22,5,40.0,4.1,1.1119,3.687,moderate,validation,False,,,0.0,False,B_robust
 201702201715_0e349e~c2~rh_pct~1,201702201715_0e349e~c2,201702201715_0e349e,2,rh_pct,stuck,76,83,8,70.0,5.0,2.2239,2.248,subtle,validation,True,3b4962b547db,stuck,0.8888888888888888,False,B_robust
-201702201715_0e349e~c3~temp_c~0,201702201715_0e349e~c3,201702201715_0e349e,3,temp_c,spike,101,101,1,0.0,-1.2,0.1483,8.094,obvious,validation,False,,,0.0,False,B_robust
+201702201715_0e349e~c3~temp_c~0,201702201715_0e349e~c3,201702201715_0e349e,3,temp_c,spike,101,101,1,0.0,-1.2,0.1483,8.094,obvious,validation,True,073ac094cc50,spike,0.5,False,B_robust
 201702201715_0e349e~c3~temp_c~1,201702201715_0e349e~c3,201702201715_0e349e,3,temp_c,offset,69,78,10,90.0,1.2,0.1483,8.094,obvious,validation,True,0f739393ac01,review,0.9,False,B_robust
 201702201715_0e349e~c3~rh_pct~0,201702201715_0e349e~c3,201702201715_0e349e,3,rh_pct,spike,49,49,1,0.0,-7.6,1.6309,4.66,moderate,validation,False,,,0.0,False,B_robust
 201702201715_0e349e~c3~rh_pct~1,201702201715_0e349e~c3,201702201715_0e349e,3,rh_pct,stuck,81,83,3,20.0,0.5,1.0378,0.482,subtle,validation,False,,,0.0,False,B_robust
@@ -247,7 +247,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201703071730_4c97b4~c1~temp_c~1,201703071730_4c97b4~c1,201703071730_4c97b4,1,temp_c,offset,136,146,11,100.0,-0.4,0.1483,2.698,subtle,validation,False,,,0.0,False,B_robust
 201703071730_4c97b4~c1~rh_pct~0,201703071730_4c97b4~c1,201703071730_4c97b4,1,rh_pct,offset,47,50,4,30.0,-3.0,0.8154,3.679,moderate,validation,False,,,0.0,False,B_robust
 201703071730_4c97b4~c1~rh_pct~1,201703071730_4c97b4~c1,201703071730_4c97b4,1,rh_pct,stuck,164,173,10,90.0,4.5,1.1119,4.047,moderate,validation,True,c5b9971f46a5,stuck,0.9090909090909091,False,B_robust
-201703071730_4c97b4~c2~temp_c~0,201703071730_4c97b4~c2,201703071730_4c97b4,2,temp_c,spike,188,188,1,0.0,1.8,0.2965,6.07,moderate,validation,True,ce950a62cc98,spike,1.0,False,B_robust
+201703071730_4c97b4~c2~temp_c~0,201703071730_4c97b4~c2,201703071730_4c97b4,2,temp_c,spike,188,188,1,0.0,1.8,0.2965,6.07,moderate,validation,True,ce950a62cc98,review,1.0,False,B_robust
 201703071730_4c97b4~c2~temp_c~1,201703071730_4c97b4~c2,201703071730_4c97b4,2,temp_c,spike,15,15,1,0.0,-0.3,0.1483,2.023,subtle,validation,False,,,0.0,False,B_robust
 201703071730_4c97b4~c2~rh_pct~0,201703071730_4c97b4~c2,201703071730_4c97b4,2,rh_pct,spike,151,152,2,10.0,0.9,0.7413,1.214,subtle,validation,False,,,0.0,False,B_robust
 201703071730_4c97b4~c2~rh_pct~1,201703071730_4c97b4~c2,201703071730_4c97b4,2,rh_pct,spike,115,115,1,0.0,2.3,1.4826,1.551,subtle,validation,False,,,0.0,False,B_robust
@@ -260,7 +260,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201701080100_6b4e46~c0~rh_pct~0,201701080100_6b4e46~c0,201701080100_6b4e46,0,rh_pct,offset,104,121,18,170.0,2.3,0.8896,2.586,subtle,validation,False,,,0.0,False,C_iforest
 201701080100_6b4e46~c0~rh_pct~1,201701080100_6b4e46~c0,201701080100_6b4e46,0,rh_pct,spike,273,273,1,0.0,-3.9,2.2239,1.754,subtle,validation,False,,,0.0,False,C_iforest
 201701080100_6b4e46~c1~temp_c~0,201701080100_6b4e46~c1,201701080100_6b4e46,1,temp_c,offset,280,297,18,170.0,1.9,0.1483,12.815,obvious,validation,False,,,0.05263157894736842,True,C_iforest
-201701080100_6b4e46~c1~temp_c~1,201701080100_6b4e46~c1,201701080100_6b4e46,1,temp_c,spike,317,317,1,0.0,0.7,0.1483,4.721,moderate,validation,False,,,0.14285714285714285,True,C_iforest
+201701080100_6b4e46~c1~temp_c~1,201701080100_6b4e46~c1,201701080100_6b4e46,1,temp_c,spike,317,317,1,0.0,0.7,0.1483,4.721,moderate,validation,False,,,0.16666666666666666,True,C_iforest
 201701080100_6b4e46~c1~rh_pct~0,201701080100_6b4e46~c1,201701080100_6b4e46,1,rh_pct,spike,354,354,1,0.0,1.5,1.0378,1.445,subtle,validation,False,,,0.0,False,C_iforest
 201701080100_6b4e46~c1~rh_pct~1,201701080100_6b4e46~c1,201701080100_6b4e46,1,rh_pct,stuck,21,42,22,210.0,9.4,0.4448,21.134,obvious,validation,False,,,0.08,True,C_iforest
 201701080100_6b4e46~c2~temp_c~0,201701080100_6b4e46~c2,201701080100_6b4e46,2,temp_c,spike,231,231,1,0.0,1.4,0.1483,9.443,obvious,validation,False,,,0.16666666666666666,True,C_iforest
@@ -280,7 +280,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201701080600_a4b870~c1~rh_pct~0,201701080600_a4b870~c1,201701080600_a4b870,1,rh_pct,offset,229,244,16,150.0,1.2,0.7413,1.619,subtle,validation,False,,,0.0,False,C_iforest
 201701080600_a4b870~c1~rh_pct~1,201701080600_a4b870~c1,201701080600_a4b870,1,rh_pct,spike,110,111,2,10.0,10.5,0.7413,14.164,obvious,validation,True,1af749e96c8d,unclassified,0.6666666666666666,False,C_iforest
 201701080600_a4b870~c2~temp_c~0,201701080600_a4b870~c2,201701080600_a4b870,2,temp_c,offset,288,294,7,60.0,1.5,0.1483,10.117,obvious,validation,False,,,0.125,True,C_iforest
-201701080600_a4b870~c2~temp_c~1,201701080600_a4b870~c2,201701080600_a4b870,2,temp_c,stuck,256,271,16,150.0,3.5,0.1,35.0,obvious,validation,True,5ba9b7406d40,unclassified,0.9411764705882353,False,C_iforest
+201701080600_a4b870~c2~temp_c~1,201701080600_a4b870~c2,201701080600_a4b870,2,temp_c,stuck,256,271,16,150.0,3.5,0.1,35.0,obvious,validation,False,,,0.11764705882352941,True,C_iforest
 201701080600_a4b870~c2~rh_pct~0,201701080600_a4b870~c2,201701080600_a4b870,2,rh_pct,spike,265,265,1,0.0,1.1,0.593,1.855,subtle,validation,False,,,0.0,False,C_iforest
 201701080600_a4b870~c2~rh_pct~1,201701080600_a4b870~c2,201701080600_a4b870,2,rh_pct,stuck,38,59,22,210.0,5.5,0.7413,7.419,moderate,validation,False,,,0.043478260869565216,True,C_iforest
 201701080600_a4b870~c3~temp_c~0,201701080600_a4b870~c3,201701080600_a4b870,3,temp_c,stuck,74,97,24,230.0,2.7,0.1483,18.211,obvious,validation,True,3a7c3e5cc170,unclassified,0.9230769230769231,False,C_iforest
@@ -292,19 +292,19 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201701230000_48156f~c0~rh_pct~0,201701230000_48156f~c0,201701230000_48156f,0,rh_pct,spike,387,387,1,0.0,2.8,1.9274,1.453,subtle,validation,False,,,0.0,False,C_iforest
 201701230000_48156f~c0~rh_pct~1,201701230000_48156f~c0,201701230000_48156f,0,rh_pct,spike,460,460,1,0.0,2.8,1.3343,2.098,subtle,validation,False,,,0.0,False,C_iforest
 201701230000_48156f~c1~temp_c~0,201701230000_48156f~c1,201701230000_48156f,1,temp_c,spike,231,231,1,0.0,-0.5,0.1483,3.372,moderate,validation,False,,,0.0,False,C_iforest
-201701230000_48156f~c1~temp_c~1,201701230000_48156f~c1,201701230000_48156f,1,temp_c,stuck,136,143,8,70.0,2.0,0.1483,13.49,obvious,validation,True,985e991edc7e,unclassified,0.8,False,C_iforest
+201701230000_48156f~c1~temp_c~1,201701230000_48156f~c1,201701230000_48156f,1,temp_c,stuck,136,143,8,70.0,2.0,0.1483,13.49,obvious,validation,False,,,0.3333333333333333,True,C_iforest
 201701230000_48156f~c1~rh_pct~0,201701230000_48156f~c1,201701230000_48156f,1,rh_pct,stuck,482,490,9,80.0,2.6,1.1861,2.192,subtle,validation,False,,,0.0,False,C_iforest
 201701230000_48156f~c1~rh_pct~1,201701230000_48156f~c1,201701230000_48156f,1,rh_pct,offset,246,251,6,50.0,-1.7,1.4085,1.207,subtle,validation,False,,,0.0,False,C_iforest
 201701230000_48156f~c2~temp_c~0,201701230000_48156f~c2,201701230000_48156f,2,temp_c,stuck,43,51,9,80.0,2.2,0.1483,14.839,obvious,validation,True,b39afbeb1c18,unclassified,0.8181818181818182,False,C_iforest
 201701230000_48156f~c2~temp_c~1,201701230000_48156f~c2,201701230000_48156f,2,temp_c,offset,280,286,7,60.0,0.3,0.1483,2.023,subtle,validation,False,,,0.0,False,C_iforest
 201701230000_48156f~c2~rh_pct~0,201701230000_48156f~c2,201701230000_48156f,2,rh_pct,offset,430,439,10,90.0,-9.0,1.9274,4.67,moderate,validation,False,,,0.0,False,C_iforest
-201701230000_48156f~c2~rh_pct~1,201701230000_48156f~c2,201701230000_48156f,2,rh_pct,stuck,322,344,23,220.0,5.9,1.6309,3.618,moderate,validation,False,,,0.04,True,C_iforest
+201701230000_48156f~c2~rh_pct~1,201701230000_48156f~c2,201701230000_48156f,2,rh_pct,stuck,322,344,23,220.0,5.9,1.6309,3.618,moderate,validation,False,,,0.038461538461538464,True,C_iforest
 201701230000_48156f~c3~temp_c~0,201701230000_48156f~c3,201701230000_48156f,3,temp_c,spike,364,364,1,0.0,0.4,0.1483,2.698,subtle,validation,False,,,0.0,False,C_iforest
 201701230000_48156f~c3~temp_c~1,201701230000_48156f~c3,201701230000_48156f,3,temp_c,offset,264,270,7,60.0,1.2,0.1483,8.094,obvious,validation,False,,,0.125,True,C_iforest
 201701230000_48156f~c3~rh_pct~0,201701230000_48156f~c3,201701230000_48156f,3,rh_pct,spike,72,72,1,0.0,7.0,1.1861,5.902,moderate,validation,False,,,0.0,False,C_iforest
 201701230000_48156f~c3~rh_pct~1,201701230000_48156f~c3,201701230000_48156f,3,rh_pct,spike,53,53,1,0.0,2.5,1.1861,2.108,subtle,validation,False,,,0.0,False,C_iforest
 201702031830_37ddae~c0~temp_c~0,201702031830_37ddae~c0,201702031830_37ddae,0,temp_c,spike,238,238,1,0.0,-0.6,0.1483,4.047,moderate,validation,False,,,0.0,False,C_iforest
-201702031830_37ddae~c0~temp_c~1,201702031830_37ddae~c0,201702031830_37ddae,0,temp_c,offset,138,140,3,20.0,1.2,0.1,12.0,obvious,validation,False,,,0.25,True,C_iforest
+201702031830_37ddae~c0~temp_c~1,201702031830_37ddae~c0,201702031830_37ddae,0,temp_c,offset,138,140,3,20.0,1.2,0.1,12.0,obvious,validation,False,,,0.2,True,C_iforest
 201702031830_37ddae~c0~rh_pct~0,201702031830_37ddae~c0,201702031830_37ddae,0,rh_pct,offset,21,37,17,160.0,-8.7,0.8896,9.78,obvious,validation,False,,,0.05555555555555555,True,C_iforest
 201702031830_37ddae~c0~rh_pct~1,201702031830_37ddae~c0,201702031830_37ddae,0,rh_pct,stuck,127,136,10,90.0,5.1,0.8896,5.733,moderate,validation,False,,,0.0,False,C_iforest
 201702031830_37ddae~c1~temp_c~0,201702031830_37ddae~c1,201702031830_37ddae,1,temp_c,offset,344,352,9,80.0,0.7,0.1483,4.721,moderate,validation,False,,,0.0,False,C_iforest
@@ -327,11 +327,11 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201702201400_690aa6~c1~temp_c~1,201702201400_690aa6~c1,201702201400_690aa6,1,temp_c,stuck,117,131,15,140.0,5.5,0.1,55.0,obvious,validation,True,b26d4f70da20,unclassified,0.8823529411764706,False,C_iforest
 201702201400_690aa6~c1~rh_pct~0,201702201400_690aa6~c1,201702201400_690aa6,1,rh_pct,offset,151,162,12,110.0,-6.9,1.0378,6.649,moderate,validation,False,,,0.0,False,C_iforest
 201702201400_690aa6~c1~rh_pct~1,201702201400_690aa6~c1,201702201400_690aa6,1,rh_pct,spike,108,108,1,0.0,-1.1,3.2617,0.337,subtle,validation,False,,,0.0,False,C_iforest
-201702201400_690aa6~c2~temp_c~0,201702201400_690aa6~c2,201702201400_690aa6,2,temp_c,stuck,151,168,18,170.0,3.9,0.2224,17.537,obvious,validation,True,4ecf93e9c239,unclassified,0.9473684210526315,False,C_iforest
+201702201400_690aa6~c2~temp_c~0,201702201400_690aa6~c2,201702201400_690aa6,2,temp_c,stuck,151,168,18,170.0,3.9,0.2224,17.537,obvious,validation,True,a4819e26e6d8,unclassified,0.631578947368421,False,C_iforest
 201702201400_690aa6~c2~temp_c~1,201702201400_690aa6~c2,201702201400_690aa6,2,temp_c,offset,75,92,18,170.0,0.2,0.1483,1.349,subtle,validation,False,,,0.0,False,C_iforest
 201702201400_690aa6~c2~rh_pct~0,201702201400_690aa6~c2,201702201400_690aa6,2,rh_pct,spike,76,76,1,0.0,-0.5,1.3343,0.375,subtle,validation,False,,,0.0,False,C_iforest
 201702201400_690aa6~c2~rh_pct~1,201702201400_690aa6~c2,201702201400_690aa6,2,rh_pct,stuck,173,182,10,90.0,2.2,1.0378,2.12,subtle,validation,False,,,0.0,False,C_iforest
-201702201400_690aa6~c3~temp_c~0,201702201400_690aa6~c3,201702201400_690aa6,3,temp_c,stuck,149,170,22,210.0,4.3,0.1483,29.003,obvious,validation,False,,,0.07692307692307693,True,C_iforest
+201702201400_690aa6~c3~temp_c~0,201702201400_690aa6~c3,201702201400_690aa6,3,temp_c,stuck,149,170,22,210.0,4.3,0.1483,29.003,obvious,validation,False,,,0.038461538461538464,True,C_iforest
 201702201400_690aa6~c3~temp_c~1,201702201400_690aa6~c3,201702201400_690aa6,3,temp_c,stuck,121,123,3,20.0,0.9,0.1483,6.07,moderate,validation,False,,,0.0,False,C_iforest
 201702201400_690aa6~c3~rh_pct~0,201702201400_690aa6~c3,201702201400_690aa6,3,rh_pct,offset,24,40,17,160.0,-7.6,1.0378,7.323,moderate,validation,False,,,0.10526315789473684,True,C_iforest
 201702201400_690aa6~c3~rh_pct~1,201702201400_690aa6~c3,201702201400_690aa6,3,rh_pct,stuck,141,157,17,160.0,3.7,1.0378,3.565,moderate,validation,False,,,0.0,False,C_iforest
@@ -343,7 +343,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201702201715_0e349e~c1~temp_c~1,201702201715_0e349e~c1,201702201715_0e349e,1,temp_c,offset,23,28,6,50.0,-0.5,0.1483,3.372,moderate,validation,False,,,0.0,False,C_iforest
 201702201715_0e349e~c1~rh_pct~0,201702201715_0e349e~c1,201702201715_0e349e,1,rh_pct,spike,56,57,2,10.0,1.2,1.6309,0.736,subtle,validation,False,,,0.0,False,C_iforest
 201702201715_0e349e~c1~rh_pct~1,201702201715_0e349e~c1,201702201715_0e349e,1,rh_pct,spike,99,99,1,0.0,-16.6,2.3722,6.998,moderate,validation,False,,,0.25,True,C_iforest
-201702201715_0e349e~c2~temp_c~0,201702201715_0e349e~c2,201702201715_0e349e,2,temp_c,stuck,49,71,23,220.0,4.7,0.1483,31.701,obvious,validation,True,6c747634335c,unclassified,0.92,False,C_iforest
+201702201715_0e349e~c2~temp_c~0,201702201715_0e349e~c2,201702201715_0e349e,2,temp_c,stuck,49,71,23,220.0,4.7,0.1483,31.701,obvious,validation,False,,,0.041666666666666664,True,C_iforest
 201702201715_0e349e~c2~temp_c~1,201702201715_0e349e~c2,201702201715_0e349e,2,temp_c,stuck,16,31,16,150.0,8.4,0.1483,56.657,obvious,validation,False,,,0.0,False,C_iforest
 201702201715_0e349e~c2~rh_pct~0,201702201715_0e349e~c2,201702201715_0e349e,2,rh_pct,offset,18,22,5,40.0,4.1,1.1119,3.687,moderate,validation,False,,,0.42857142857142855,True,C_iforest
 201702201715_0e349e~c2~rh_pct~1,201702201715_0e349e~c2,201702201715_0e349e,2,rh_pct,stuck,76,83,8,70.0,5.0,2.2239,2.248,subtle,validation,False,,,0.0,False,C_iforest
@@ -364,7 +364,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201703071330_c5d927~c2~rh_pct~0,201703071330_c5d927~c2,201703071330_c5d927,2,rh_pct,offset,148,157,10,90.0,4.9,0.8896,5.508,moderate,validation,False,,,0.0,False,C_iforest
 201703071330_c5d927~c2~rh_pct~1,201703071330_c5d927~c2,201703071330_c5d927,2,rh_pct,offset,197,203,7,60.0,13.5,1.3343,10.117,obvious,validation,False,,,0.0,False,C_iforest
 201703071330_c5d927~c3~temp_c~0,201703071330_c5d927~c3,201703071330_c5d927,3,temp_c,spike,222,222,1,0.0,0.2,0.1483,1.349,subtle,validation,False,,,0.0,False,C_iforest
-201703071330_c5d927~c3~temp_c~1,201703071330_c5d927~c3,201703071330_c5d927,3,temp_c,stuck,113,134,22,210.0,8.1,0.1483,54.634,obvious,validation,True,5e0ae9686e0b,unclassified,0.9166666666666666,False,C_iforest
+201703071330_c5d927~c3~temp_c~1,201703071330_c5d927~c3,201703071330_c5d927,3,temp_c,stuck,113,134,22,210.0,8.1,0.1483,54.634,obvious,validation,True,a5dfea6c3dd2,unclassified,0.9565217391304348,False,C_iforest
 201703071330_c5d927~c3~rh_pct~0,201703071330_c5d927~c3,201703071330_c5d927,3,rh_pct,offset,58,61,4,30.0,-4.7,0.8896,5.284,moderate,validation,False,,,0.0,False,C_iforest
 201703071330_c5d927~c3~rh_pct~1,201703071330_c5d927~c3,201703071330_c5d927,3,rh_pct,offset,217,227,11,100.0,-13.9,0.8896,15.626,obvious,validation,False,,,0.0,False,C_iforest
 201703071730_4c97b4~c0~temp_c~0,201703071730_4c97b4~c0,201703071730_4c97b4,0,temp_c,offset,13,27,15,140.0,-0.2,0.1,2.0,subtle,validation,False,,,0.0,False,C_iforest
@@ -402,7 +402,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201701080600_a4b870~c0~temp_c~0,201701080600_a4b870~c0,201701080600_a4b870,0,temp_c,offset,61,73,13,120.0,-0.2,0.1483,1.349,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201701080600_a4b870~c0~temp_c~1,201701080600_a4b870~c0,201701080600_a4b870,0,temp_c,offset,329,335,7,60.0,-1.8,0.1,18.0,obvious,validation,False,,,0.25,True,C_iforest_no_context
 201701080600_a4b870~c0~rh_pct~0,201701080600_a4b870~c0,201701080600_a4b870,0,rh_pct,stuck,26,49,24,230.0,14.9,0.593,25.125,obvious,validation,True,f8ed95b3fa85,unclassified,0.8888888888888888,False,C_iforest_no_context
-201701080600_a4b870~c0~rh_pct~1,201701080600_a4b870~c0,201701080600_a4b870,0,rh_pct,stuck,286,308,23,220.0,6.4,0.593,10.792,obvious,validation,False,,,0.041666666666666664,True,C_iforest_no_context
+201701080600_a4b870~c0~rh_pct~1,201701080600_a4b870~c0,201701080600_a4b870,0,rh_pct,stuck,286,308,23,220.0,6.4,0.593,10.792,obvious,validation,True,f30a0fb5e1e1,unclassified,0.92,False,C_iforest_no_context
 201701080600_a4b870~c1~temp_c~0,201701080600_a4b870~c1,201701080600_a4b870,1,temp_c,spike,143,143,1,0.0,-1.9,0.1,19.0,obvious,validation,False,,,0.3333333333333333,True,C_iforest_no_context
 201701080600_a4b870~c1~temp_c~1,201701080600_a4b870~c1,201701080600_a4b870,1,temp_c,offset,85,99,15,140.0,0.4,0.1483,2.698,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201701080600_a4b870~c1~rh_pct~0,201701080600_a4b870~c1,201701080600_a4b870,1,rh_pct,offset,229,244,16,150.0,1.2,0.7413,1.619,subtle,validation,False,,,0.0,False,C_iforest_no_context
@@ -416,7 +416,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201701080600_a4b870~c3~rh_pct~0,201701080600_a4b870~c3,201701080600_a4b870,3,rh_pct,stuck,267,283,17,160.0,4.9,0.593,8.263,obvious,validation,False,,,0.05555555555555555,True,C_iforest_no_context
 201701080600_a4b870~c3~rh_pct~1,201701080600_a4b870~c3,201701080600_a4b870,3,rh_pct,stuck,39,50,12,110.0,4.6,0.4448,10.342,obvious,validation,False,,,0.07692307692307693,True,C_iforest_no_context
 201701230000_48156f~c0~temp_c~0,201701230000_48156f~c0,201701230000_48156f,0,temp_c,spike,534,534,1,0.0,-2.5,0.1483,16.862,obvious,validation,False,,,0.3333333333333333,True,C_iforest_no_context
-201701230000_48156f~c0~temp_c~1,201701230000_48156f~c0,201701230000_48156f,0,temp_c,offset,360,377,18,170.0,-2.2,0.1483,14.839,obvious,validation,False,,,0.05263157894736842,True,C_iforest_no_context
+201701230000_48156f~c0~temp_c~1,201701230000_48156f~c0,201701230000_48156f,0,temp_c,offset,360,377,18,170.0,-2.2,0.1483,14.839,obvious,validation,False,,,0.10526315789473684,True,C_iforest_no_context
 201701230000_48156f~c0~rh_pct~0,201701230000_48156f~c0,201701230000_48156f,0,rh_pct,spike,387,387,1,0.0,2.8,1.9274,1.453,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201701230000_48156f~c0~rh_pct~1,201701230000_48156f~c0,201701230000_48156f,0,rh_pct,spike,460,460,1,0.0,2.8,1.3343,2.098,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201701230000_48156f~c1~temp_c~0,201701230000_48156f~c1,201701230000_48156f,1,temp_c,spike,231,231,1,0.0,-0.5,0.1483,3.372,moderate,validation,False,,,0.0,False,C_iforest_no_context
@@ -426,7 +426,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201701230000_48156f~c2~temp_c~0,201701230000_48156f~c2,201701230000_48156f,2,temp_c,stuck,43,51,9,80.0,2.2,0.1483,14.839,obvious,validation,True,b39afbeb1c18,unclassified,0.8181818181818182,False,C_iforest_no_context
 201701230000_48156f~c2~temp_c~1,201701230000_48156f~c2,201701230000_48156f,2,temp_c,offset,280,286,7,60.0,0.3,0.1483,2.023,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201701230000_48156f~c2~rh_pct~0,201701230000_48156f~c2,201701230000_48156f,2,rh_pct,offset,430,439,10,90.0,-9.0,1.9274,4.67,moderate,validation,False,,,0.0,False,C_iforest_no_context
-201701230000_48156f~c2~rh_pct~1,201701230000_48156f~c2,201701230000_48156f,2,rh_pct,stuck,322,344,23,220.0,5.9,1.6309,3.618,moderate,validation,False,,,0.038461538461538464,True,C_iforest_no_context
+201701230000_48156f~c2~rh_pct~1,201701230000_48156f~c2,201701230000_48156f,2,rh_pct,stuck,322,344,23,220.0,5.9,1.6309,3.618,moderate,validation,True,f27799ccd347,unclassified,0.8214285714285714,False,C_iforest_no_context
 201701230000_48156f~c3~temp_c~0,201701230000_48156f~c3,201701230000_48156f,3,temp_c,spike,364,364,1,0.0,0.4,0.1483,2.698,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201701230000_48156f~c3~temp_c~1,201701230000_48156f~c3,201701230000_48156f,3,temp_c,offset,264,270,7,60.0,1.2,0.1483,8.094,obvious,validation,False,,,0.125,True,C_iforest_no_context
 201701230000_48156f~c3~rh_pct~0,201701230000_48156f~c3,201701230000_48156f,3,rh_pct,spike,72,72,1,0.0,7.0,1.1861,5.902,moderate,validation,True,0b7703292d1b,unclassified,1.0,False,C_iforest_no_context
@@ -436,7 +436,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201702031830_37ddae~c0~rh_pct~0,201702031830_37ddae~c0,201702031830_37ddae,0,rh_pct,offset,21,37,17,160.0,-8.7,0.8896,9.78,obvious,validation,False,,,0.1111111111111111,True,C_iforest_no_context
 201702031830_37ddae~c0~rh_pct~1,201702031830_37ddae~c0,201702031830_37ddae,0,rh_pct,stuck,127,136,10,90.0,5.1,0.8896,5.733,moderate,validation,False,,,0.0,False,C_iforest_no_context
 201702031830_37ddae~c1~temp_c~0,201702031830_37ddae~c1,201702031830_37ddae,1,temp_c,offset,344,352,9,80.0,0.7,0.1483,4.721,moderate,validation,False,,,0.0,False,C_iforest_no_context
-201702031830_37ddae~c1~temp_c~1,201702031830_37ddae~c1,201702031830_37ddae,1,temp_c,stuck,174,178,5,40.0,1.2,0.1483,8.094,obvious,validation,True,2ce57f555e45,unclassified,0.8333333333333334,False,C_iforest_no_context
+201702031830_37ddae~c1~temp_c~1,201702031830_37ddae~c1,201702031830_37ddae,1,temp_c,stuck,174,178,5,40.0,1.2,0.1483,8.094,obvious,validation,False,,,0.16666666666666666,True,C_iforest_no_context
 201702031830_37ddae~c1~rh_pct~0,201702031830_37ddae~c1,201702031830_37ddae,1,rh_pct,spike,223,223,1,0.0,0.8,0.7413,1.079,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201702031830_37ddae~c1~rh_pct~1,201702031830_37ddae~c1,201702031830_37ddae,1,rh_pct,stuck,355,368,14,130.0,11.9,2.3722,5.017,moderate,validation,False,,,0.0625,True,C_iforest_no_context
 201702031830_37ddae~c2~temp_c~0,201702031830_37ddae~c2,201702031830_37ddae,2,temp_c,offset,311,323,13,120.0,1.8,0.2965,6.07,moderate,validation,False,,,0.13636363636363635,True,C_iforest_no_context
@@ -455,7 +455,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201702201400_690aa6~c1~temp_c~1,201702201400_690aa6~c1,201702201400_690aa6,1,temp_c,stuck,117,131,15,140.0,5.5,0.1,55.0,obvious,validation,True,b26d4f70da20,unclassified,0.8823529411764706,False,C_iforest_no_context
 201702201400_690aa6~c1~rh_pct~0,201702201400_690aa6~c1,201702201400_690aa6,1,rh_pct,offset,151,162,12,110.0,-6.9,1.0378,6.649,moderate,validation,False,,,0.0,False,C_iforest_no_context
 201702201400_690aa6~c1~rh_pct~1,201702201400_690aa6~c1,201702201400_690aa6,1,rh_pct,spike,108,108,1,0.0,-1.1,3.2617,0.337,subtle,validation,False,,,0.0,False,C_iforest_no_context
-201702201400_690aa6~c2~temp_c~0,201702201400_690aa6~c2,201702201400_690aa6,2,temp_c,stuck,151,168,18,170.0,3.9,0.2224,17.537,obvious,validation,True,4afccc2f72ab,unclassified,0.8571428571428571,False,C_iforest_no_context
+201702201400_690aa6~c2~temp_c~0,201702201400_690aa6~c2,201702201400_690aa6,2,temp_c,stuck,151,168,18,170.0,3.9,0.2224,17.537,obvious,validation,True,5d33f6e44d32,unclassified,0.8181818181818182,False,C_iforest_no_context
 201702201400_690aa6~c2~temp_c~1,201702201400_690aa6~c2,201702201400_690aa6,2,temp_c,offset,75,92,18,170.0,0.2,0.1483,1.349,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201702201400_690aa6~c2~rh_pct~0,201702201400_690aa6~c2,201702201400_690aa6,2,rh_pct,spike,76,76,1,0.0,-0.5,1.3343,0.375,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201702201400_690aa6~c2~rh_pct~1,201702201400_690aa6~c2,201702201400_690aa6,2,rh_pct,stuck,173,182,10,90.0,2.2,1.0378,2.12,subtle,validation,False,,,0.0,False,C_iforest_no_context
@@ -476,7 +476,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201702201715_0e349e~c2~rh_pct~0,201702201715_0e349e~c2,201702201715_0e349e,2,rh_pct,offset,18,22,5,40.0,4.1,1.1119,3.687,moderate,validation,False,,,0.0,False,C_iforest_no_context
 201702201715_0e349e~c2~rh_pct~1,201702201715_0e349e~c2,201702201715_0e349e,2,rh_pct,stuck,76,83,8,70.0,5.0,2.2239,2.248,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201702201715_0e349e~c3~temp_c~0,201702201715_0e349e~c3,201702201715_0e349e,3,temp_c,spike,101,101,1,0.0,-1.2,0.1483,8.094,obvious,validation,False,,,0.3333333333333333,True,C_iforest_no_context
-201702201715_0e349e~c3~temp_c~1,201702201715_0e349e~c3,201702201715_0e349e,3,temp_c,offset,69,78,10,90.0,1.2,0.1483,8.094,obvious,validation,False,,,0.2727272727272727,True,C_iforest_no_context
+201702201715_0e349e~c3~temp_c~1,201702201715_0e349e~c3,201702201715_0e349e,3,temp_c,offset,69,78,10,90.0,1.2,0.1483,8.094,obvious,validation,False,,,0.25,True,C_iforest_no_context
 201702201715_0e349e~c3~rh_pct~0,201702201715_0e349e~c3,201702201715_0e349e,3,rh_pct,spike,49,49,1,0.0,-7.6,1.6309,4.66,moderate,validation,False,,,0.0,False,C_iforest_no_context
 201702201715_0e349e~c3~rh_pct~1,201702201715_0e349e~c3,201702201715_0e349e,3,rh_pct,stuck,81,83,3,20.0,0.5,1.0378,0.482,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201703071330_c5d927~c0~temp_c~0,201703071330_c5d927~c0,201703071330_c5d927,0,temp_c,spike,58,58,1,0.0,-2.7,0.1483,18.211,obvious,validation,False,,,0.25,True,C_iforest_no_context
@@ -498,7 +498,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201703071730_4c97b4~c0~temp_c~0,201703071730_4c97b4~c0,201703071730_4c97b4,0,temp_c,offset,13,27,15,140.0,-0.2,0.1,2.0,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201703071730_4c97b4~c0~temp_c~1,201703071730_4c97b4~c0,201703071730_4c97b4,0,temp_c,stuck,75,77,3,20.0,0.9,0.1483,6.07,moderate,validation,False,,,0.0,False,C_iforest_no_context
 201703071730_4c97b4~c0~rh_pct~0,201703071730_4c97b4~c0,201703071730_4c97b4,0,rh_pct,offset,97,112,16,150.0,-2.2,1.4826,1.484,subtle,validation,False,,,0.0,False,C_iforest_no_context
-201703071730_4c97b4~c0~rh_pct~1,201703071730_4c97b4~c0,201703071730_4c97b4,0,rh_pct,spike,71,71,1,0.0,10.1,2.0756,4.866,moderate,validation,True,7f5edd8df7b6,unclassified,1.0,False,C_iforest_no_context
+201703071730_4c97b4~c0~rh_pct~1,201703071730_4c97b4~c0,201703071730_4c97b4,0,rh_pct,spike,71,71,1,0.0,10.1,2.0756,4.866,moderate,validation,False,,,0.25,True,C_iforest_no_context
 201703071730_4c97b4~c1~temp_c~0,201703071730_4c97b4~c1,201703071730_4c97b4,1,temp_c,spike,178,178,1,0.0,0.2,0.1483,1.349,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201703071730_4c97b4~c1~temp_c~1,201703071730_4c97b4~c1,201703071730_4c97b4,1,temp_c,offset,136,146,11,100.0,-0.4,0.1483,2.698,subtle,validation,False,,,0.0,False,C_iforest_no_context
 201703071730_4c97b4~c1~rh_pct~0,201703071730_4c97b4~c1,201703071730_4c97b4,1,rh_pct,offset,47,50,4,30.0,-3.0,0.8154,3.679,moderate,validation,False,,,0.0,False,C_iforest_no_context

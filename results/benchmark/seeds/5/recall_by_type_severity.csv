@@ -21,7 +21,7 @@ C_iforest,offset,moderate,10,0,0.0
 C_iforest,offset,obvious,7,0,0.0
 C_iforest,offset,subtle,5,0,0.0
 C_iforest,spike,moderate,12,1,0.083
-C_iforest,spike,obvious,11,8,0.727
+C_iforest,spike,obvious,11,7,0.636
 C_iforest,spike,subtle,10,0,0.0
 C_iforest,stuck,moderate,7,0,0.0
 C_iforest,stuck,obvious,13,1,0.077

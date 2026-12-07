@@ -6,7 +6,7 @@ B_robust,offset,22,5,0.227
 B_robust,spike,33,13,0.394
 B_robust,stuck,25,19,0.76
 C_iforest,offset,22,0,0.0
-C_iforest,spike,33,9,0.273
+C_iforest,spike,33,8,0.242
 C_iforest,stuck,25,1,0.04
 C_iforest_no_context,offset,22,0,0.0
 C_iforest_no_context,spike,33,1,0.03

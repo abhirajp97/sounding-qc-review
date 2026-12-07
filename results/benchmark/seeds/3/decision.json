@@ -1,7 +1,7 @@
 {
   "events_found_by_C_not_B": 2,
   "distinct_flights_with_extra_finds": 2,
-  "C_to_B_test_burden_ratio": 0.93,
+  "C_to_B_test_burden_ratio": 0.79,
   "rule": "ship C only if it finds extra events on >=3 flights at <=1.25x B's test burden",
   "ship_ml_ranker": false,
   "default_method": "B_robust"

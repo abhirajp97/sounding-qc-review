@@ -35,6 +35,7 @@ from .segments import segment_ids
 
 DEFAULT_SEED = 20170108
 SPLIT_FRACTIONS = (0.5, 0.25, 0.25)
+LIST_BUDGET_FACTOR = 5  # the full list in a report shows ~5x the review budget
 
 
 def flight_day(df: pd.DataFrame, meta: dict) -> str:
@@ -144,7 +145,7 @@ def run(data_dir: Path, out_dir: Path = Path("results/benchmark"), config_dir: P
     # ---- fit on train, calibrate on validation, freeze -------------------------------
     frozen = {"seed": seed, "budget_alerts_per_flight": budget, "n_copies": n_copies,
               "injection": DEFAULT_CFG, "methods": {}}
-    val_results, cands_cache = {}, {}
+    val_results = {}
     for det in dets:
         det.fit(by_split["train"])
         vo = _candidates(det, prep["val_orig"])
@@ -152,8 +153,16 @@ def run(data_dir: Path, out_dir: Path = Path("results/benchmark"), config_dir: P
         vc = _candidates(det, prep["val_copy"])
         val_alerts = _events(vc, prep["val_copy"], tau)
         val_results[det.name] = match(val_alerts, labels["validation"])
+        tau_list, rate_list = calibrate_threshold([(c, prep["val_orig"][k][1]) for k, c in vo.items()], n_val,
+                                                  budget * LIST_BUDGET_FACTOR)
         frozen["methods"][det.name] = {"threshold": round(tau, 6), "validation_alerts_per_flight": round(rate, 3),
+                                       "list_threshold": round(tau_list, 6),
                                        "params": json.loads(json.dumps(det.params(), default=float))}
+        if hasattr(det, "to_dict"):  # reviewable methods: persist everything `sqcr review` needs
+            model = {**det.to_dict(), "threshold": round(tau, 6), "list_threshold": round(tau_list, 6),
+                     "budget_alerts_per_flight": budget, "seed": seed,
+                     "trained_on": split_doc["flights"]["train"]}
+            (config_dir / f"model_{det.name}.json").write_text(json.dumps(model, indent=1, default=float))
         log(f"{det.name}: threshold {tau:.3f} -> {rate:.2f} alerts/flight on validation originals; "
             f"validation recall {val_results[det.name]['matched'].mean():.2f}")
     (config_dir / "frozen.yaml").write_text(yaml.safe_dump(frozen, sort_keys=False))

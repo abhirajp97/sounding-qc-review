@@ -9,12 +9,12 @@ A_baseline,stuck,moderate,10,6,0.6
 A_baseline,stuck,obvious,23,15,0.652
 A_baseline,stuck,subtle,5,2,0.4
 B_robust,offset,moderate,15,1,0.067
-B_robust,offset,obvious,11,6,0.545
+B_robust,offset,obvious,11,7,0.636
 B_robust,offset,subtle,14,0,0.0
-B_robust,spike,moderate,11,1,0.091
+B_robust,spike,moderate,11,2,0.182
 B_robust,spike,obvious,13,8,0.615
 B_robust,spike,subtle,26,0,0.0
-B_robust,stuck,moderate,10,7,0.7
+B_robust,stuck,moderate,10,8,0.8
 B_robust,stuck,obvious,23,20,0.87
 B_robust,stuck,subtle,5,4,0.8
 C_iforest,offset,moderate,15,0,0.0
@@ -24,7 +24,7 @@ C_iforest,spike,moderate,11,1,0.091
 C_iforest,spike,obvious,13,5,0.385
 C_iforest,spike,subtle,26,0,0.0
 C_iforest,stuck,moderate,10,3,0.3
-C_iforest,stuck,obvious,23,7,0.304
+C_iforest,stuck,obvious,23,5,0.217
 C_iforest,stuck,subtle,5,0,0.0
 C_iforest_no_context,offset,moderate,15,1,0.067
 C_iforest_no_context,offset,obvious,11,2,0.182

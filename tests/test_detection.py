@@ -101,3 +101,13 @@ def test_matching_is_one_to_one():
     m = match(alerts, truth)
     assert m["matched"].sum() == 1  # one alert can explain only one injected event
     assert iou(10, 11, 10, 10) == 0.5
+
+
+def test_no_edge_artifact_on_a_steady_trend(fitted):
+    """A clean linear lapse must not look like a spike at the first/last samples."""
+    df = make_flight(30, n=120)
+    df["temp_c"] = np.round(10.0 - 0.05 * np.arange(len(df)), 1)  # -0.5 °C per 10 samples, no noise
+    robust = fitted[1]
+    raw = super(type(robust), robust).candidates(df, "temp_c")
+    spikes = raw[[ev["test"] == "spike" for ev in raw["evidence"]]] if len(raw) else raw
+    assert len(spikes) == 0, spikes[["start", "end", "score"]]

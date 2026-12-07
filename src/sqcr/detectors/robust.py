@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from ..channels import COMPANION, MAD_K, PRECISION, diff_scale, rolling_mad, rolling_median
+from ..channels import COMPANION, MAD_K, PRECISION, diff_scale, robust_baseline, rolling_mad, rolling_median
 from .base import Candidate, Detector, RarityCalibrator, regime, runs
 
 DEFAULTS = {
@@ -91,6 +91,15 @@ class Robust(Detector):
     def params(self):
         return {**self.p, "calibration": self.cal.summary()}
 
+    def to_dict(self) -> dict:
+        return {"method": self.name, "params": dict(self.p), "calibration": self.cal.to_dict()}
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "Robust":
+        r = cls(**d["params"])
+        r.cal = RarityCalibrator.from_dict(d["calibration"])
+        return r
+
     def fit(self, flights):
         from ..channels import CHANNELS
 
@@ -133,18 +142,36 @@ class Robust(Detector):
     # ---------------------------------------------------------------- spikes
     def _spikes(self, x, idx, prec):
         p = self.p
-        med = rolling_median(x, p["spike_window"])
+        med = robust_baseline(x, p["spike_window"])
         res = x - med
         scale = diff_scale(x, prec, p["scale_window"])
         zz = np.abs(res) / scale
+        n = len(x)
         for s, e in runs(zz >= p["spike_min_z"]):
             k = s + int(np.argmax(zz[s : e + 1]))
+            kind = "spike" if e - s + 1 <= 2 else "excursion"
+            note, returns, after_dev = "", None, None
+            # Does the signal come back to the trend it was on before? A sample
+            # that leaves and returns is fault-like; a jump that carries on from
+            # a new level (e.g. a cloud-top inversion) is layer-like.
+            b0, a1 = max(0, s - 5), min(n, e + 4)
+            if s - b0 >= 3 and a1 - (e + 1) >= 2:
+                tb = np.arange(b0, s)
+                coef = np.polyfit(tb, x[b0:s], 1)
+                peak_dev = float(x[k] - np.polyval(coef, k))
+                after_dev = float(np.median(x[e + 1 : a1] - np.polyval(coef, np.arange(e + 1, a1))))
+                returns = abs(after_dev) < max(0.5 * abs(peak_dev), 2 * prec)
+                if not returns:
+                    kind = "review"
+                    note = f"; does not return to the earlier trend (stays {after_dev:+.1f} off: step or layer?)"
+            elif s - b0 < 3:
+                note = "; at the start of the record, so no earlier trend to compare"
             yield Candidate(
-                int(idx[s]), int(idx[e]), float(zz[k]),
-                "spike" if e - s + 1 <= 2 else "excursion",
-                f"{x[k]:.1f} vs neighbour median {med[k]:.1f}: {zz[k]:.1f} robust SDs",
+                int(idx[s]), int(idx[e]), float(zz[k]), kind,
+                f"{x[k]:.1f} vs neighbour median {med[k]:.1f}: {zz[k]:.1f} robust SDs" + note,
                 {"value": float(x[k]), "neighbour_median": float(med[k]),
-                 "residual": float(res[k]), "scale": float(scale[k]), "n_samples": e - s + 1, "test": "spike"},
+                 "residual": float(res[k]), "scale": float(scale[k]), "n_samples": e - s + 1,
+                 "returns": returns, "after_deviation": after_dev, "test": "spike"},
             )
 
     # ----------------------------------------------------------------- stuck

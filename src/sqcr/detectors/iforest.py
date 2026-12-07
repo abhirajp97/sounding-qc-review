@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest
 
-from ..channels import CHANNELS, COMPANION, PRECISION, local_scale, rolling_mad, rolling_median, run_lengths_within
+from ..channels import CHANNELS, COMPANION, PRECISION, local_scale, robust_baseline, rolling_mad, run_lengths_within
 from ..segments import iter_segments
 from .base import CAND_COLUMNS, Candidate, Detector, RarityCalibrator, regime, runs
 from .robust import _jump_z
@@ -51,7 +51,7 @@ def _centered_rate(v: np.ndarray, t: np.ndarray, k: int = 3) -> np.ndarray:
 
 
 def _resid_z(x: np.ndarray, prec: float):
-    res = x - rolling_median(x, 9)
+    res = x - robust_baseline(x, 9)
     return np.abs(res) / local_scale(res, prec), res
 
 

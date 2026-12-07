@@ -2,12 +2,12 @@ method,fault_type,n_events,n_found,recall
 A_baseline,offset,35,1,0.029
 A_baseline,spike,34,9,0.265
 A_baseline,stuck,43,35,0.814
-B_robust,offset,35,6,0.171
+B_robust,offset,35,7,0.2
 B_robust,spike,34,12,0.353
 B_robust,stuck,43,34,0.791
 C_iforest,offset,35,1,0.029
-C_iforest,spike,34,4,0.118
-C_iforest,stuck,43,10,0.233
+C_iforest,spike,34,3,0.088
+C_iforest,stuck,43,7,0.163
 C_iforest_no_context,offset,35,2,0.057
 C_iforest_no_context,spike,34,1,0.029
-C_iforest_no_context,stuck,43,28,0.651
+C_iforest_no_context,stuck,43,27,0.628

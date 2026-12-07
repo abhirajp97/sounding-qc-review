@@ -17,9 +17,9 @@ channel overlaps it with IoU >= 0.5 (one-to-one).
 | method | threshold | val_alerts_per_flight | val_recall | test_alerts_per_original_flight | test_events | test_found | test_recall | test_near_misses |
 |---|---|---|---|---|---|---|---|---|
 | A_baseline | 1.2 | 2.0 | 0.344 | 1.5 | 96 | 44 | 0.458 | 3 |
-| B_robust | 0.69897 | 2.0 | 0.359 | 1.33 | 96 | 39 | 0.406 | 7 |
-| C_iforest | 0.69897 | 1.75 | 0.117 | 0.67 | 96 | 14 | 0.146 | 11 |
-| C_iforest_no_context | 0.522879 | 2.0 | 0.195 | 1.0 | 96 | 16 | 0.167 | 25 |
+| B_robust | 0.69897 | 1.875 | 0.367 | 1.33 | 96 | 39 | 0.406 | 9 |
+| C_iforest | 0.60206 | 1.625 | 0.094 | 0.67 | 96 | 11 | 0.115 | 15 |
+| C_iforest_no_context | 0.39794 | 2.0 | 0.195 | 1.33 | 96 | 17 | 0.177 | 27 |
 
 "Test alerts per original flight" is the actual review burden on unmodified test flights, which
 can differ from the validation budget.
@@ -30,14 +30,14 @@ Severity = injected displacement / local sample-to-sample variability (subtle < 
 
 | fault_type | severity | A_baseline | B_robust | C_iforest | C_iforest_no_context | n_events |
 |---|---|---|---|---|---|---|
-| offset | moderate | 0.167 | 0.083 | 0.0 | 0.0 | 12 |
-| offset | obvious | 0.0 | 0.4 | 0.0 | 0.0 | 5 |
+| offset | moderate | 0.167 | 0.083 | 0.0 | 0.083 | 12 |
+| offset | obvious | 0.0 | 0.2 | 0.0 | 0.0 | 5 |
 | offset | subtle | 0.0 | 0.0 | 0.0 | 0.0 | 16 |
-| spike | moderate | 0.125 | 0.0 | 0.125 | 0.125 | 8 |
-| spike | obvious | 1.0 | 0.571 | 0.571 | 0.357 | 14 |
+| spike | moderate | 0.125 | 0.125 | 0.125 | 0.25 | 8 |
+| spike | obvious | 1.0 | 0.571 | 0.5 | 0.357 | 14 |
 | spike | subtle | 0.0 | 0.0 | 0.0 | 0.0 | 10 |
 | stuck | moderate | 0.778 | 0.667 | 0.0 | 0.0 | 9 |
-| stuck | obvious | 0.9 | 1.0 | 0.25 | 0.5 | 20 |
+| stuck | obvious | 0.9 | 1.0 | 0.15 | 0.45 | 20 |
 | stuck | subtle | 1.0 | 1.0 | 0.0 | 0.0 | 2 |
 
 ## What the alerts on unmodified test flights sit on
@@ -49,9 +49,9 @@ questionable/bad. These are not counted as false positives: unmodified data is n
 | method | alerts | launch_transient | near_inversion | near_rh_boundary | archive_flagged |
 |---|---|---|---|---|---|
 | A_baseline | 9 | 1 | 5 | 5 | 4 |
-| B_robust | 8 | 1 | 4 | 2 | 1 |
-| C_iforest | 4 | 0 | 2 | 3 | 1 |
-| C_iforest_no_context | 6 | 2 | 3 | 4 | 4 |
+| B_robust | 8 | 2 | 4 | 2 | 2 |
+| C_iforest | 4 | 0 | 2 | 3 | 2 |
+| C_iforest_no_context | 8 | 1 | 5 | 6 | 4 |
 
 ## Near misses (test, IoU between 0 and 0.5)
 
@@ -61,22 +61,22 @@ questionable/bad. These are not counted as false positives: unmodified data is n
 | A_baseline | 201701311830_e7a2f7~c2~temp_c~0 | offset | moderate | 314 | 326 | 0.07692307692307693 |
 | A_baseline | 201701311830_e7a2f7~c1~temp_c~1 | offset | obvious | 384 | 397 | 0.07142857142857142 |
 | B_robust | 201701090700_99aac0~c2~temp_c~0 | spike | obvious | 87 | 88 | 0.4 |
+| B_robust | 201701312230_d4ff29~c1~temp_c~1 | spike | obvious | 399 | 400 | 0.4 |
 | B_robust | 201701312230_d4ff29~c3~temp_c~1 | spike | obvious | 156 | 157 | 0.4 |
 | B_robust | 201702042130_8a9c42~c3~temp_c~1 | spike | obvious | 174 | 174 | 0.3333333333333333 |
 | B_robust | 201701200130_b6c395~c1~rh_pct~0 | stuck | moderate | 37 | 43 | 0.18421052631578946 |
 | B_robust | 201701200130_b6c395~c0~temp_c~1 | spike | obvious | 65 | 66 | 0.15384615384615385 |
-| B_robust | 201701312230_d4ff29~c1~temp_c~1 | spike | obvious | 399 | 400 | 0.09090909090909091 |
+| B_robust | 201701312230_d4ff29~c2~temp_c~1 | offset | moderate | 238 | 251 | 0.13333333333333333 |
+| B_robust | 201702042130_8a9c42~c0~temp_c~0 | offset | obvious | 202 | 218 | 0.10526315789473684 |
 | B_robust | 201701311830_e7a2f7~c0~temp_c~0 | spike | moderate | 82 | 82 | 0.047619047619047616 |
+| C_iforest | 201701311830_e7a2f7~c2~temp_c~1 | stuck | obvious | 193 | 212 | 0.35 |
 | C_iforest | 201701090700_99aac0~c1~temp_c~1 | spike | obvious | 30 | 30 | 0.3333333333333333 |
 | C_iforest | 201701312230_d4ff29~c0~temp_c~0 | spike | obvious | 317 | 317 | 0.3333333333333333 |
 | C_iforest | 201701312230_d4ff29~c0~rh_pct~1 | spike | obvious | 297 | 297 | 0.3333333333333333 |
 | C_iforest | 201702182130_a1d180~c1~temp_c~1 | spike | obvious | 301 | 301 | 0.3333333333333333 |
+| C_iforest | 201701200130_b6c395~c1~temp_c~1 | spike | obvious | 42 | 42 | 0.2 |
 | C_iforest | 201702182130_a1d180~c3~temp_c~0 | stuck | obvious | 102 | 106 | 0.16666666666666666 |
-| C_iforest | 201701311830_e7a2f7~c1~rh_pct~0 | offset | subtle | 311 | 316 | 0.1111111111111111 |
-| C_iforest | 201701200130_b6c395~c1~rh_pct~1 | stuck | obvious | 77 | 91 | 0.06666666666666667 |
-| C_iforest | 201701311830_e7a2f7~c0~rh_pct~0 | stuck | moderate | 119 | 132 | 0.0625 |
-| C_iforest | 201701090700_99aac0~c2~rh_pct~0 | stuck | obvious | 202 | 216 | 0.058823529411764705 |
-| C_iforest | 201701200130_b6c395~c0~rh_pct~0 | stuck | obvious | 62 | 77 | 0.05555555555555555 |
+| C_iforest | 201701090700_99aac0~c3~temp_c~1 | stuck | obvious | 179 | 193 | 0.13333333333333333 |
 
 ## Ship decision for the ML challenger
 

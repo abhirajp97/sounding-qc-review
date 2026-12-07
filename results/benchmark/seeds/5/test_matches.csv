@@ -146,7 +146,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201703041230_b5b5df~c0~temp_c~0,201703041230_b5b5df~c0,201703041230_b5b5df,0,temp_c,spike,51,51,1,0.0,0.5,0.1483,3.372,moderate,test,False,,,0.0,False,B_robust
 201703041230_b5b5df~c0~temp_c~1,201703041230_b5b5df~c0,201703041230_b5b5df,0,temp_c,stuck,234,237,4,30.0,0.6,0.1483,4.047,moderate,test,False,,,0.0,False,B_robust
 201703041230_b5b5df~c0~rh_pct~0,201703041230_b5b5df~c0,201703041230_b5b5df,0,rh_pct,spike,119,120,2,10.0,1.1,1.0378,1.06,subtle,test,False,,,0.0,False,B_robust
-201703041230_b5b5df~c0~rh_pct~1,201703041230_b5b5df~c0,201703041230_b5b5df,0,rh_pct,spike,353,353,1,0.0,-6.2,0.7413,8.364,obvious,test,True,cac1ddd210de,spike,1.0,False,B_robust
+201703041230_b5b5df~c0~rh_pct~1,201703041230_b5b5df~c0,201703041230_b5b5df,0,rh_pct,spike,353,353,1,0.0,-6.2,0.7413,8.364,obvious,test,True,cac1ddd210de,review,1.0,False,B_robust
 201703041230_b5b5df~c1~temp_c~0,201703041230_b5b5df~c1,201703041230_b5b5df,1,temp_c,stuck,221,227,7,60.0,0.4,0.1483,2.698,subtle,test,True,eea21b774304,stuck,0.7777777777777778,False,B_robust
 201703041230_b5b5df~c1~temp_c~1,201703041230_b5b5df~c1,201703041230_b5b5df,1,temp_c,offset,185,197,13,120.0,-0.7,0.1,7.0,moderate,test,True,469217eca63e,review,1.0,False,B_robust
 201703041230_b5b5df~c1~rh_pct~0,201703041230_b5b5df~c1,201703041230_b5b5df,1,rh_pct,spike,292,293,2,10.0,1.0,0.593,1.686,subtle,test,False,,,0.0,False,B_robust
@@ -213,7 +213,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201702050030_8d3dac~c0~rh_pct~1,201702050030_8d3dac~c0,201702050030_8d3dac,0,rh_pct,spike,380,380,1,0.0,3.7,0.7413,4.991,moderate,test,False,,,0.0,False,C_iforest
 201702050030_8d3dac~c1~temp_c~0,201702050030_8d3dac~c1,201702050030_8d3dac,1,temp_c,stuck,211,231,21,200.0,4.5,0.1483,30.352,obvious,test,False,,,0.047619047619047616,True,C_iforest
 201702050030_8d3dac~c1~temp_c~1,201702050030_8d3dac~c1,201702050030_8d3dac,1,temp_c,stuck,351,358,8,70.0,0.6,0.1483,4.047,moderate,test,False,,,0.0,False,C_iforest
-201702050030_8d3dac~c1~rh_pct~0,201702050030_8d3dac~c1,201702050030_8d3dac,1,rh_pct,spike,353,353,1,0.0,18.5,0.8896,20.797,obvious,test,True,940d1e55bd36,unclassified,0.5,False,C_iforest
+201702050030_8d3dac~c1~rh_pct~0,201702050030_8d3dac~c1,201702050030_8d3dac,1,rh_pct,spike,353,353,1,0.0,18.5,0.8896,20.797,obvious,test,False,,,0.3333333333333333,True,C_iforest
 201702050030_8d3dac~c1~rh_pct~1,201702050030_8d3dac~c1,201702050030_8d3dac,1,rh_pct,stuck,152,167,16,150.0,8.4,0.8896,9.443,obvious,test,False,,,0.05555555555555555,True,C_iforest
 201702050030_8d3dac~c2~temp_c~0,201702050030_8d3dac~c2,201702050030_8d3dac,2,temp_c,stuck,181,204,24,230.0,5.3,0.1483,35.748,obvious,test,False,,,0.041666666666666664,True,C_iforest
 201702050030_8d3dac~c2~temp_c~1,201702050030_8d3dac~c2,201702050030_8d3dac,2,temp_c,stuck,231,239,9,80.0,1.7,0.1483,11.466,obvious,test,False,,,0.2222222222222222,True,C_iforest
@@ -236,7 +236,7 @@ event_uid,flight_id,source_flight_id,copy,channel,fault_type,start,end,duration_
 201703041230_b5b5df~c2~rh_pct~0,201703041230_b5b5df~c2,201703041230_b5b5df,2,rh_pct,offset,305,311,7,60.0,-7.3,0.7413,9.848,obvious,test,False,,,0.0,False,C_iforest
 201703041230_b5b5df~c2~rh_pct~1,201703041230_b5b5df~c2,201703041230_b5b5df,2,rh_pct,stuck,37,60,24,230.0,31.8,1.0378,30.641,obvious,test,False,,,0.03571428571428571,True,C_iforest
 201703041230_b5b5df~c3~temp_c~0,201703041230_b5b5df~c3,201703041230_b5b5df,3,temp_c,spike,248,248,1,0.0,-0.2,0.1483,1.349,subtle,test,False,,,0.0,False,C_iforest
-201703041230_b5b5df~c3~temp_c~1,201703041230_b5b5df~c3,201703041230_b5b5df,3,temp_c,stuck,63,74,12,110.0,3.2,0.1,32.0,obvious,test,True,5036787b6b53,unclassified,1.0,False,C_iforest
+201703041230_b5b5df~c3~temp_c~1,201703041230_b5b5df~c3,201703041230_b5b5df,3,temp_c,stuck,63,74,12,110.0,3.2,0.1,32.0,obvious,test,True,2a9db6644c06,unclassified,0.9230769230769231,False,C_iforest
 201703041230_b5b5df~c3~rh_pct~0,201703041230_b5b5df~c3,201703041230_b5b5df,3,rh_pct,stuck,96,98,3,20.0,2.3,0.8896,2.586,subtle,test,False,,,0.0,False,C_iforest
 201703041230_b5b5df~c3~rh_pct~1,201703041230_b5b5df~c3,201703041230_b5b5df,3,rh_pct,offset,303,320,18,170.0,9.0,0.8154,11.037,obvious,test,False,,,0.0,False,C_iforest
 201701090700_99aac0~c0~temp_c~0,201701090700_99aac0~c0,201701090700_99aac0,0,temp_c,spike,145,146,2,10.0,0.6,0.1483,4.047,moderate,test,False,,,0.0,False,C_iforest_no_context
