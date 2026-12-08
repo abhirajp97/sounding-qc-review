@@ -1,0 +1,4 @@
+method,missions_with_alerts,missions_observed,share_top_1,share_top_3,share_top_10pct
+A_baseline (frozen),40,43,0.081,0.199,0.257
+B_robust (frozen),39,43,0.071,0.197,0.197
+B_robust + instrument step,33,43,0.192,0.429,0.429

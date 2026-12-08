@@ -1,0 +1,20 @@
+{
+  "missions": 53,
+  "hours": 1588.4,
+  "share_level": 0.942,
+  "share_ascent": 0.022,
+  "share_descent": 0.029,
+  "missions_with_temperature": 42,
+  "missions_with_humidity": 36,
+  "temperature_step_c": 0.28,
+  "humidity_step_pct": 0.24,
+  "temperature_repeat_share": 0.686,
+  "humidity_repeat_share": 0.67,
+  "humidity_step_pct_p90_mission": 0.646,
+  "humidity_exactly_zero_share": 0.196,
+  "snowie_humidity_exactly_zero_share": 0.0,
+  "snowie_temperature_step_c": 0.3,
+  "snowie_humidity_step_pct": 0.8,
+  "snowie_temperature_repeat_share": 0.069,
+  "snowie_humidity_repeat_share": 0.049
+}

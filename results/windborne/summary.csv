@@ -1,0 +1,6 @@
+method,data,flights,observed_channel_hours,alerts,alerts_per_hour
+A_baseline (frozen),SNOWIE,34,57.8,52,0.9
+A_baseline (frozen),WindBorne,53,1711.0,6596,3.855
+B_robust (frozen),SNOWIE,34,57.8,52,0.9
+B_robust (frozen),WindBorne,53,1711.0,3968,2.319
+B_robust + instrument step,WindBorne,53,1711.0,1279,0.748

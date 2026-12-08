@@ -24,6 +24,14 @@ channel overlaps it with IoU >= 0.5 (one-to-one).
 "Test alerts per original flight" is the actual review burden on unmodified test flights, which
 can differ from the validation budget.
 
+## Trade-off: recall against review burden
+
+![recall vs alerts per flight](tradeoff.png)
+
+Each point is a threshold picked on validation originals for a different alert budget, then scored
+on test (`tradeoff.csv`). Recall levels off near 50%: loosening the threshold adds alerts on clean
+flights but not the subtle injected faults, which sit inside ordinary sample-to-sample variability.
+
 ## Recall by fault type and severity (test)
 
 Severity = injected displacement / local sample-to-sample variability (subtle < 3, moderate 3-8, obvious > 8).

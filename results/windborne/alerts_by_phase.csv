@@ -1,0 +1,16 @@
+phase,alerts,hours,alerts_per_hour,method,data
+ascent,52.0,57.6,0.903,A_baseline (frozen),SNOWIE
+descent,0.0,0.0,,A_baseline (frozen),SNOWIE
+level,0.0,0.2,,A_baseline (frozen),SNOWIE
+ascent,51.0,57.0,0.895,A_baseline (frozen),WindBorne
+descent,122.0,73.9,1.65,A_baseline (frozen),WindBorne
+level,6416.0,1580.0,4.061,A_baseline (frozen),WindBorne
+ascent,51.0,57.6,0.885,B_robust (frozen),SNOWIE
+descent,0.0,0.0,,B_robust (frozen),SNOWIE
+level,1.0,0.2,,B_robust (frozen),SNOWIE
+ascent,210.0,57.0,3.685,B_robust (frozen),WindBorne
+descent,286.0,73.9,3.868,B_robust (frozen),WindBorne
+level,3472.0,1580.0,2.197,B_robust (frozen),WindBorne
+ascent,95.0,57.0,1.667,B_robust + instrument step,WindBorne
+descent,103.0,73.9,1.393,B_robust + instrument step,WindBorne
+level,1080.0,1580.0,0.684,B_robust + instrument step,WindBorne

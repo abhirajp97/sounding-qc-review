@@ -100,5 +100,33 @@ def compare_flags(
     write(data, model, out, log=typer.echo)
 
 
+@app.command()
+def transfer(
+    windborne: Path = typer.Argument(Path("data/windborne/raw"), help="Folder of downloaded WindBorne observations."),
+    snowie: Path = typer.Option(Path("data/snowie"), help="SNOWIE soundings, for the reference rates."),
+    out: Path = typer.Option(Path("results/windborne"), help="Aggregate results (safe to commit)."),
+) -> None:
+    """Run SNOWIE-frozen detectors on WindBorne flights; alerts per hour by phase."""
+    from .transfer import run
+
+    run(windborne, snowie, out, log=typer.echo)
+
+
+@app.command("windborne-download")
+def windborne_download(
+    hours: int = typer.Option(72, help="How many hours to fetch, ending at the last whole hour."),
+    end: int = typer.Option(0, help="End time (Unix seconds); 0 = last whole hour."),
+    out: Path = typer.Option(Path("data/windborne/raw"), help="Gitignored download folder."),
+) -> None:
+    """Download WindBorne observations (needs WINDBORNE_API_KEY in the environment or .env)."""
+    import time as _t
+
+    from .windborne import download
+
+    stop = end or int(_t.time()) // 3600 * 3600
+    for start in range(stop - hours * 3600, stop, 86400):
+        download(start, min(start + 86400, stop), out, log=typer.echo)
+
+
 if __name__ == "__main__":
     app()

@@ -15,3 +15,8 @@ out/
 *.docx
 .DS_Store
 .pytest_cache/
+
+# secrets (never commit)
+.env
+.env.*
+*.secret

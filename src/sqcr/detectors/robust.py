@@ -84,9 +84,13 @@ class Robust(Detector):
 
     name = "B_robust"
 
-    def __init__(self, **kw):
+    def __init__(self, precision: dict | None = None, **kw):
         self.p = {**DEFAULTS, **kw}
         self.cal = RarityCalibrator()
+        # Instrument reporting step per channel. Defaults to the ESC precision
+        # (0.1); override for instruments that report more coarsely, e.g.
+        # WindBorne temperature in ~0.27 °C steps. Instrument metadata, not tuning.
+        self.precision: dict[str, float] = dict(precision or {})
 
     def params(self):
         return {**self.p, "calibration": self.cal.summary()}
@@ -130,7 +134,7 @@ class Robust(Detector):
         return out
 
     def _segment(self, df, idx, channel):
-        p, prec = self.p, PRECISION[channel]
+        p, prec = self.p, self.precision.get(channel, PRECISION[channel])
         x = df[channel].to_numpy(dtype=float)[idx]
         t = df["time_s"].to_numpy(dtype=float)[idx]
         z = df["height_m"].to_numpy(dtype=float)[idx]
@@ -215,12 +219,14 @@ class Robust(Detector):
             return
         jz = _jump_z(x, prec)
         comp_ok = np.isfinite(comp).all()
-        cjz = _jump_z(comp, PRECISION[comp_name]) if comp_ok else np.zeros_like(jz)
+        cjz = _jump_z(comp, self.precision.get(comp_name, PRECISION[comp_name])) if comp_ok else np.zeros_like(jz)
         big = np.flatnonzero(np.abs(jz) >= p["jump_min_z"])
         pairs = []
-        for k in big:
+        for ki, k in enumerate(big):
             s = k + 1
-            for m in big:
+            # only jumps that can close a shift of allowed length (big is sorted)
+            hi = np.searchsorted(big, s + p["shift_max_len"] - 1, side="right")
+            for m in big[ki + 1 : hi]:
                 e = m
                 L = e - s + 1
                 if L < p["shift_min_len"] or L > p["shift_max_len"]:

@@ -55,6 +55,9 @@ def make_split(days: list[str], seed: int, fractions=SPLIT_FRACTIONS) -> dict[st
     }
 
 
+TRADEOFF_BUDGETS = (0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0)
+
+
 def detectors(seed: int):
     return [Baseline(), Robust(), IForest(use_context=True, seed=seed), IForest(use_context=False, seed=seed)]
 
@@ -145,10 +148,11 @@ def run(data_dir: Path, out_dir: Path = Path("results/benchmark"), config_dir: P
     # ---- fit on train, calibrate on validation, freeze -------------------------------
     frozen = {"seed": seed, "budget_alerts_per_flight": budget, "n_copies": n_copies,
               "injection": DEFAULT_CFG, "methods": {}}
-    val_results = {}
+    val_results, val_orig_cands = {}, {}
     for det in dets:
         det.fit(by_split["train"])
         vo = _candidates(det, prep["val_orig"])
+        val_orig_cands[det.name] = vo
         tau, rate = calibrate_threshold([(c, prep["val_orig"][k][1]) for k, c in vo.items()], n_val, budget)
         vc = _candidates(det, prep["val_copy"])
         val_alerts = _events(vc, prep["val_copy"], tau)
@@ -171,11 +175,21 @@ def run(data_dir: Path, out_dir: Path = Path("results/benchmark"), config_dir: P
 
     # ---- test ------------------------------------------------------------------------
     test_orig_flights = {str(df["flight_id"].iat[0]): df for df in by_split["test"]}
-    summary, matched_all, orig_alerts_all, per_flight = [], [], [], []
+    summary, matched_all, orig_alerts_all, per_flight, tradeoff = [], [], [], [], []
     for det in dets:
         tau = frozen["methods"][det.name]["threshold"]
-        to = _events(_candidates(det, prep["test_orig"]), prep["test_orig"], tau)
-        tc = _events(_candidates(det, prep["test_copy"]), prep["test_copy"], tau)
+        c_orig, c_copy = _candidates(det, prep["test_orig"]), _candidates(det, prep["test_copy"])
+        to = _events(c_orig, prep["test_orig"], tau)
+        tc = _events(c_copy, prep["test_copy"], tau)
+        # trade-off: thresholds still chosen on validation originals, one per budget
+        vo = val_orig_cands[det.name]
+        for b_ in TRADEOFF_BUDGETS:
+            t_b, _ = calibrate_threshold([(c, prep["val_orig"][k][1]) for k, c in vo.items()], n_val, b_)
+            mb = match(_events(c_copy, prep["test_copy"], t_b), labels["test"])
+            tradeoff.append({"method": det.name, "validation_budget": b_, "threshold": round(t_b, 6),
+                             "test_alerts_per_original_flight": round(len(_events(c_orig, prep["test_orig"], t_b)) / n_test, 3),
+                             "test_recall": round(mb["matched"].mean(), 3),
+                             **{f"recall_{ft}": round(g["matched"].mean(), 3) for ft, g in mb.groupby("fault_type")}})
         m = match(tc, labels["test"])
         m["method"] = det.name
         matched_all.append(m)
@@ -228,6 +242,9 @@ def run(data_dir: Path, out_dir: Path = Path("results/benchmark"), config_dir: P
 
     # ---- write -----------------------------------------------------------------------
     summary.to_csv(out_dir / "summary.csv", index=False)
+    tradeoff = pd.DataFrame(tradeoff)
+    tradeoff.to_csv(out_dir / "tradeoff.csv", index=False)
+    _plot_tradeoff(tradeoff, out_dir / "tradeoff.png", budget)
     by_type.to_csv(out_dir / "recall_by_type.csv", index=False)
     by_type_sev.to_csv(out_dir / "recall_by_type_severity.csv", index=False)
     by_channel.to_csv(out_dir / "recall_by_channel.csv", index=False)
@@ -244,6 +261,33 @@ def run(data_dir: Path, out_dir: Path = Path("results/benchmark"), config_dir: P
     log(json.dumps(decision))
     return {"summary": summary, "decision": decision, "labels_digest": _digest(out_dir / "injected_labels.csv"),
             "frozen_digest": frozen_digest}
+
+
+def _plot_tradeoff(t: pd.DataFrame, path: Path, budget: float) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    labels = {"A_baseline": "A fixed thresholds", "B_robust": "B robust", "C_iforest": "C Isolation Forest",
+              "C_iforest_no_context": "C without context"}
+    titles = {"test_recall": "all faults", "recall_spike": "spikes", "recall_stuck": "stuck readings",
+              "recall_offset": "temporary offsets"}
+    cols = [c for c in ("test_recall", "recall_spike", "recall_stuck", "recall_offset") if c in t]
+    fig, axes = plt.subplots(1, len(cols), figsize=(3.4 * len(cols), 3.2), sharey=True, dpi=130)
+    for ax, col in zip(np.atleast_1d(axes), cols):
+        for m, g in t.groupby("method", sort=False):
+            g = g.sort_values("test_alerts_per_original_flight")
+            ax.plot(g["test_alerts_per_original_flight"], g[col], marker="o", ms=3, lw=1.5, label=labels.get(m, m))
+        ax.axvline(budget, color="0.6", lw=0.8, ls="--")
+        ax.set_xscale("symlog", linthresh=0.25, base=2)
+        ax.set_xlim(0, 16)
+        ax.set_title(titles[col], fontsize=10)
+        ax.set_xlabel("alerts per clean test flight")
+        ax.grid(alpha=0.25)
+    np.atleast_1d(axes)[0].set_ylabel("recall of injected faults (test)")
+    np.atleast_1d(axes)[0].legend(fontsize=7, frameon=False)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
 
 
 def _md(df: pd.DataFrame) -> str:
@@ -284,6 +328,14 @@ channel overlaps it with IoU >= 0.5 (one-to-one).
 {_md(summary)}
 "Test alerts per original flight" is the actual review burden on unmodified test flights, which
 can differ from the validation budget.
+
+## Trade-off: recall against review burden
+
+![recall vs alerts per flight](tradeoff.png)
+
+Each point is a threshold picked on validation originals for a different alert budget, then scored
+on test (`tradeoff.csv`). Recall levels off near 50%: loosening the threshold adds alerts on clean
+flights but not the subtle injected faults, which sit inside ordinary sample-to-sample variability.
 
 ## Recall by fault type and severity (test)
 

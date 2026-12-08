@@ -2,29 +2,40 @@
 
 An offline Python tool that helps a reviewer decide **which parts of a weather balloon flight deserve a second look**. It ranks suspicious stretches of the temperature and humidity readings, plots the measurements around each one, and explains why it was flagged. Every original observation stays available and unmodified.
 
-The decision it is built around: when a temperature jumps, did **one sample jump and come straight back** (a sensor fault), or did **the balloon climb into a different layer of air** (real atmosphere)? Telling those apart takes the timing, the altitude change and the neighbouring readings, so every alert shows all three.
+Built on conventional radiosondes, then run **unchanged** on long-duration WindBorne balloons. The transfer test is the headline: it shows which assumptions in a QC rule are really assumptions about *how the balloon flies* and *how the instrument reports*.
 
-**▶ Start here: [example flight report](docs/reports/201701312230_d4ff29.html)** (standalone HTML, works offline; [all examples](docs/index.html)).
-
----
-
-## The hardest event to classify
-
-![An 8.5 °C jump in 110 m at 1.3 km, with RH peaking just below it](results/examples/3_ambiguous.png)
-
-On the evening of 31 January 2017 over Boise, the temperature rises **8.5 °C across about 110 m** at 1.3 km and stays warm, while humidity peaks just below the jump and falls away above it.
-
-- **The archive's own QC marks the jump *bad*,** because a lapse rate of about 77 K/km breaks its automated limit.
-- **My tool flags the humidity peak below it as `review`,** because it never returns to its earlier trend, so a step or a layer is plausible. It does *not* flag the temperature step: a jump that never comes back is not a spike, a stuck reading or a temporary shift.
-- **Physically, both readings are defensible.** Late-January Boise is cold-pool season, and a saturated layer of trapped valley air under a sharp warm inversion looks exactly like this.
-
-A single profile can't settle it. It would take a nearby surface station or another sounding from the same night, so the right output is *review*, not *fault*. [More in the annotated examples.](results/examples/README.md)
+**▶ [Example flight report](docs/reports/201701312230_d4ff29.html)** (standalone HTML, works offline; [all examples](docs/index.html)).
 
 ---
 
-## Results
+## Does a radiosonde QC tool survive a balloon that holds altitude?
 
-Three detectors were compared on injected faults at a common review budget of **2 alerts per unmodified flight**. Thresholds were chosen on validation flights and frozen before test. The whole protocol (day split, injections, fit, calibrate, freeze, test) was repeated on **8 independent seeds**:
+The detectors were frozen on 34 SNOWIE radiosondes, which climb from launch to burst in about an hour. They were then run on **three days of WindBorne observations** (5–7 December 2026 UTC): **53 missions and 1,588 flight-hours, 94 % of them in level flight**. Nothing was refit on WindBorne data.
+
+![Alerts per channel-hour by flight phase](results/windborne/rates_by_phase.png)
+
+| Alerts per channel-hour | SNOWIE ascent | WindBorne ascent | WindBorne descent | WindBorne level |
+|---|---|---|---|---|
+| A. fixed thresholds | 0.90 | 0.90 | 1.65 | 4.06 |
+| B. robust | 0.89 | 3.69 | 3.87 | 2.20 |
+| **B + measured reporting step** | – | **1.67** | **1.39** | **0.68** |
+| *channel-hours observed* | *58* | *57* | *74* | *1580* |
+
+What happened, in order:
+
+1. **The fixed-threshold baseline (A) floods level flight.** Its stuck rule is "the value did not change for 60 s". On a radiosonde that is rare. On a balloon holding altitude it is normal: in one case the temperature at 17 km stayed within a single 0.28 °C reporting step for 54 minutes while the altitude stayed within ±20 m. The sensor was clearly alive, because it flickered one step and came back. 99% of A's level-flight alerts are `stuck`.
+2. **The robust detector (B) does not make that mistake, but fails in a different way.** Its stuck test asks how much the reading *should* have changed over the altitude covered, so holding altitude is not evidence ([test](tests/test_windborne.py)). Its spike test, however, scales residuals by the typical sample-to-sample change. WindBorne repeats the previous value in **69 % of temperature samples** (SNOWIE: 7 %). The typical change is therefore zero, the scale falls to its floor, and one ordinary reporting step reads as a 20σ+ spike.
+3. **Telling B the instrument's reporting step fixes most of it.** The step is the typical size of a non-zero change, measured per flight from the data alone, with no labels and no refitting. That brings level flight to **0.68 alerts per hour**, below the SNOWIE reference of 0.89, and temperature alerts almost vanish (11 in 1,588 hours). What remains is **humidity**: 1,267 of 1,279 alerts, mostly in mid-range RH, labelled `review` (a step that never comes back) or `spike`, and concentrated on a few missions (the top three carry 43 %). That is where a reviewer's time should go next. Humidity has a second quirk: **20 % of WindBorne RH samples read exactly 0.0 %** (SNOWIE: 0 %), so the channel is clipped in dry air.
+
+**One alert, worked through.** A balloon descends from 15.7 to 13.7 km. RH decays smoothly to exactly 0.0 % and sits there for 8 minutes. It then jumps to 4.1 % within one 10 s sample and decays back to zero over about a minute, with a smaller second bump, before rising smoothly again lower down. The temperature peaks at the same moment, as the balloon descends through the tropopause. B labels it an `excursion` (it leaves and returns), and A only sees the flat zero stretches on either side as `stuck`. A thin moist layer at the tropopause is possible. So is a sensor transient, since an instant rise with an exponential decay is a classic response shape. And the hard zeros say the humidity channel is clipped, so how dry the air really was is unknown. That is a *review* call, and it is the kind of call the report is built to support.
+
+**Caveats.** These are live observations from WindBorne's data API, not the MST-2 campaign file, which the API key does not reach. WindBorne already quality-controls them, so an alert means "worth inspecting", not "sensor failure". With no labels, these rates measure review burden, not accuracy. The observations stay out of this repository; only aggregates are committed ([results/windborne](results/windborne/README.md)).
+
+---
+
+## The radiosonde benchmark
+
+Three detectors were compared on faults injected into held-out SNOWIE flights. Thresholds were chosen on validation flights at **2 alerts per unmodified flight** and frozen before test. The whole protocol (day split, injections, fit, calibrate, freeze, test) was repeated on **8 independent seeds**:
 
 | Method | Injected faults found (test, mean and range) | Alerts per unmodified test flight |
 |---|---|---|
@@ -33,100 +44,76 @@ Three detectors were compared on injected faults at a common review budget of **
 | C. Isolation Forest | 12 % (7–16 %) | 1.3 |
 | C without height, pressure or other-channel features | 22 % (16–28 %) | 1.6 |
 
-By fault type, pooled over all seeds (3,576 injected faults):
+![Recall against review burden](results/benchmark/tradeoff.png)
 
-| | Spikes | Stuck readings | Temporary offsets |
-|---|---|---|---|
-| A | 25 % | 80 % | 2 % |
-| B | 24 % | 81 % | **13 %** |
-| C | 16 % | 16 % | 2 % |
+- **B is the default, but on radiosondes it earns its place narrowly.** It ties A on spikes (24 vs 25 %) and stuck readings (81 vs 80 %). Its gain is temporary offsets (13 vs 2 %), which a rate rule cannot see because it only notices the two edges. The transfer test is where B's design actually pays off.
+- **Recall levels off near 50 % at any budget** (curve above). The missed half are subtle faults, smaller than about 3× the local sample-to-sample variability. B finds 0 of 28 subtle spikes and offsets but 83 % of obvious spikes.
+- **The ML challenger is not shipped.** The rule set in advance was to ship C only if it finds extra events on at least 3 flights at no more than 1.25× B's review burden. It failed on every seed ([per seed](results/benchmark/seeds/README.md)). Adding context features made it *worse*: on all-ascent radiosondes, height and pressure rates mostly encode ascent-rate wobble.
+- **Launch transients dominate real alerts.** 21 of the 52 shortlisted alerts across all 34 flights start in the first 30 s, so B and C judge rarity separately for the first minute.
 
-**What I conclude:**
+[Full results](results/benchmark/results.md), including recall by type and severity and near misses.
 
-- **B is the default, but it earns its place narrowly.** It ties the simple baseline on spikes and stuck readings. Its whole gain is temporary offsets, which A essentially cannot see because a fixed rate rule only notices the two edges. It also raises fewer alerts on clean flights.
-- **The ML challenger is not shipped.** The rule set in advance was: ship C only if it finds extra events on at least 3 flights at no more than 1.25× B's review burden. It failed that on every seed. [Per-seed decisions.](results/benchmark/seeds/README.md)
-- **Adding context made C worse, not better.** Removing height, pressure and the other channel almost doubled its recall. On SNOWIE every flight is a climb, so height and pressure rates mostly encode ascent-rate wobble. And the other channel's features made one event raise an alert on *both* channels until I required each alert's strongest evidence to come from its own channel.
-- **Subtle faults are missed by every method.** These are faults smaller than about 3× the local sample-to-sample variability; recall for them is 0–5 % except for stuck readings. ([Breakdown by type and severity.](results/benchmark/results.md))
-- **Launch transients dominate real alerts.** 21 of the 52 shortlisted alerts across all 34 flights start in the first 30 s, while the sensor is still settling. B and C therefore judge rarity separately for the first minute and the rest of the flight. Otherwise launch artefacts would crowd out everything else on the shortlist.
+## Real radiosonde observations
 
-## Real observations
+[Four annotated examples](results/examples/README.md): a launch transient (a plausible fault); a cloud-top inversion that the rule mislabels as an `excursion`; an 8.5 °C jump across 110 m in a valley cold pool that the archive calls bad and that is physically defensible (the hardest event); and the dataset's one documented sensor problem (wet-bulbing near 540 hPa). That last one is **missed**, because it is a slow, self-recovering bias and every supported fault shape is abrupt.
 
-[Four annotated examples](results/examples/README.md) from the original flights:
-
-1. **Plausible fault: a launch transient.** RH reads 38 % at release and 76 % ten seconds and 19 m later. The archive agrees it is questionable.
-2. **Atmospheric feature: a cloud-top inversion** that the rule mislabels as a temperature `excursion`. The report's context (RH collapsing, normal lapse rate resuming from the new level) is what shows it is real air.
-3. **Ambiguous: the inversion above.**
-4. **Worked failure case: the dataset's one documented sensor problem** (wet-bulbing near 540 hPa) is **not flagged at all**. It is a slow, self-recovering cold bias, while all three supported fault shapes are abrupt.
-
-**Agreement with the archive's QC flags** (all 34 flights, frozen model, no retuning; [details](results/archive_flags/README.md)):
-
-- **8 % of temperature alerts and 22 % of RH alerts** overlap an archive questionable or bad flag.
-- **The tool catches only 2 % (T) and 6 % (RH) of archive-flagged runs.** Every archive-flagged temperature run in this dataset comes with a pressure or ascent-rate flag. The archive's T and RH flags mostly describe the balloon's *motion*, which these detectors are deliberately not looking at.
-- **The real overlap test is the 12 RH-only archive runs, and the tool catches none.** Neither side is ground truth.
-
-## Evidence
-
-**Engineering**
-
-- **One command per job:**
-  - `sqcr audit` inventories cadence, gaps, duplicates and coverage.
-  - `sqcr review` writes a ranked CSV and a standalone HTML report per flight.
-  - `sqcr benchmark` reproduces every number above.
-  - `sqcr compare-flags` runs the archive comparison.
-- **Provenance:** every alert carries `flight_id`, `source_file` and original sample indices, and the report shows the raw rows.
-- **Tests** ([tests/](tests/)) check that:
-  - flags never cross a time gap (a test caught a real bug where the forest could);
-  - reviewing never modifies raw values;
-  - event IDs repeat exactly across runs;
-  - injections reproduce exactly;
-  - a clean steady lapse rate raises no spike at the ends of a flight (another real bug the examples surfaced);
-  - matching is one-to-one.
-- **Reproducibility:** running the full benchmark twice produced 130 byte-identical output files. The split, seeds and frozen configuration are in [configs/](configs/).
-
-**Data science**
-
-- **Held-out flights.** Entire launch days were assigned to train, validation or test *before* any copies were made, so all versions of a flight stay in one split.
-- **Baseline first.** Fixed thresholds were recorded first, and every added piece of complexity had to beat them at the same review budget.
-- **Frozen before test.** Thresholds and parameters were written to `configs/frozen.yaml` before test flights were scored.
-- **Honest caveat.** I iterated the detector design while looking at the first seed's results, including some of its test misses. That is why the headline numbers are averages over 8 *further* seeds, each with a new split and new injections.
-- **Failure analysis** covers [near misses](results/benchmark/near_misses.csv), the [wet-bulbing miss](results/examples/README.md#4-worked-failure-case-the-documented-wet-bulbing-is-missed), the mislabelled cloud top, and the context ablation.
+Against the archive's own QC flags ([details](results/archive_flags/README.md)), 8 % of temperature alerts and 22 % of RH alerts overlap an archive flag. The archive's T/RH flags mostly track the balloon's *motion* (pressure and ascent-rate problems), which these detectors deliberately ignore. Neither side is ground truth.
 
 ## How it works
 
 | | Spikes | Stuck readings | Temporary level shifts |
 |---|---|---|---|
 | **A. Baseline** | change between samples above a fixed rate per channel | identical values for longer than a fixed time | (not detected) |
-| **B. Robust** | distance from the median of nearby samples, scaled by the median absolute deviation of nearby changes, floored at reporting precision | how much the reading *should* have changed given the altitude climbed and the local vertical gradient | pair an abrupt jump with an opposite one 3–30 samples later; compare levels before, during and after |
+| **B. Robust** | distance from the median of nearby samples, scaled by the median absolute deviation of nearby changes, floored at the reporting step | how much the reading *should* have changed given the altitude covered and the local vertical gradient | pair an abrupt jump with an opposite one 3–30 samples later; compare levels before, during and after |
 | **C. Isolation Forest** | per-sample windows scored by a model fit on unmodified training flights: residual, variability, run length, jump, plus height and pressure rate and the other channel's residual and jump | (same model) | (same model) |
 
-B and C rank alerts by **rarity**: −log10 of how many candidates per unmodified training flight score at least this high, judged separately per channel, test and launch/flight regime. One threshold then spends the review budget on the most surprising evidence, whichever test produced it.
+- **Ranking.** B and C rank alerts by **rarity**: −log10 of how many candidates per unmodified training flight score at least this high, judged per channel, test and launch/flight regime.
+- **Labels.** `spike`, `excursion`, `stuck`, `shift`, `review` (a real layer is plausible: the reading doesn't return, a jump coincides with one in the other channel, or RH is pinned at 0/100 %), and `unclassified` (ML only).
+- **Phase.** Every alert carries a flight phase (ascent / descent / level) from the 60 s smoothed vertical speed.
 
-Labels a reviewer sees: `spike`, `excursion`, `stuck`, `shift`, `review` (a real layer is plausible: it doesn't return, coincides with a jump in the other channel, or RH is pinned at 0/100 %), and `unclassified` (ML only).
+**Engineering.**
 
-**Out of scope, deliberately:** automatic repair, real-time alerts, and gradual calibration drift. On a single profile, drift and a real atmospheric gradient can be indistinguishable. The wet-bulbing miss is a concrete instance of that ambiguity.
+- Flags never cross a time gap, and reviewing never modifies raw values.
+- Event IDs are stable across runs.
+- Injections reproduce exactly, and the benchmark reproduces byte-for-byte.
+
+All of these are covered by [tests](tests/).
+
+**Out of scope, deliberately:** automatic repair, real-time alerting, and gradual calibration drift. On a single profile, drift and a real gradient can be indistinguishable.
 
 ## Quick start
 
-The data is **SNOWIE: UIUC Mobile Radiosonde Data, v1.0**: 34 quality-controlled soundings from 8 January to 9 March 2017, Idaho. It comes as ESC ASCII at 10 s resolution with NCAR/EOL QC flags. The files are covered by the [UCAR terms of use](https://www.ucar.edu/terms-of-use) and are not included here.
-
-1. Create a free account on the [EOL archive](https://data.eol.ucar.edu/dataset/534.026) and order the dataset (ESC or NetCDF both work).
-2. Unpack it into `data/snowie/`.
-3. Run:
-
 ```bash
 uv sync
-uv run pytest                                   # 15 tests, synthetic data only
+uv run pytest                                   # synthetic data only
+```
+
+**Radiosondes.** The data is *SNOWIE: UIUC Mobile Radiosonde Data, v1.0* (34 soundings, Jan–Mar 2017, Idaho; ESC ASCII, 10 s, NCAR/EOL QC flags), covered by the [UCAR terms of use](https://www.ucar.edu/terms-of-use) and not included here. Order it free from the [EOL archive](https://data.eol.ucar.edu/dataset/534.026) and unpack it into `data/snowie/`, then:
+
+```bash
 uv run sqcr audit data/snowie                   # inventory + aligned plot
-uv run sqcr benchmark --extra-seeds 1,2,3,4,5,6,7,8   # about 90 s; rewrites results/ and configs/
-uv run sqcr review data/snowie                  # out/review/<flight>.html, <flight>_events.csv, index.html
+uv run sqcr benchmark --extra-seeds 1,2,3,4,5,6,7,8   # rewrites results/benchmark and configs/
+uv run sqcr review data/snowie                  # per-flight CSV + standalone HTML report
 uv run sqcr compare-flags                       # results/archive_flags/
-uv run python scripts/make_examples.py          # results/examples/*.png
-uv run python scripts/make_docs.py              # docs/ example reports
+```
+
+**WindBorne transfer test.** You need a WindBorne API key. Put it in a file named `.env` in the repo root (gitignored; never commit it):
+
+```
+WINDBORNE_API_KEY=<your key>
+```
+
+```bash
+uv run sqcr windborne-download --hours 72       # data/windborne/raw/ (gitignored)
+uv run sqcr transfer                            # results/windborne/ (aggregates only)
+uv run python scripts/windborne_walkthrough.py  # local figures in out/ (not committed)
 ```
 
 Citation: UIUC (2017). *SNOWIE: UIUC Mobile Radiosonde Data. Version 1.0.* UCAR/NCAR – Earth Observing Laboratory. https://doi.org/10.5065/D6MS3RHD
 
 ## Next
 
-- **External check on CHEESEHEAD** (NCAR/EOL ISS radiosondes, EOL 592.001): compare the frozen tool with that archive's flags, without retuning.
-- **Transfer test on WindBorne MST-2.** Conventional radiosondes only go up; WindBorne balloons ascend, descend and hold altitude for long periods. The question is whether a detector frozen on SNOWIE mistakes normal flight behaviour for a sensor fault. For example, a temperature that barely changes while the balloon holds altitude is not the same evidence as one that stays identical through a long descent. The stuck rule already scores by altitude traversed, and every alert carries a flight phase (ascent / descent / level). The unchanged detector will be run and alerts per flight-hour reported for each phase, with one alert worked through. MST-2 observations are already quality-controlled by WindBorne, so an alert there means "worth inspecting", not "sensor failure". Only aggregate results will be published here.
+- **Descent.** WindBorne descents are where both instrument quirks and real layers show up together (the worked example above). A stuck test that also uses the other channel's behaviour during descent is the next thing to try.
+- **The remaining humidity alerts.** Is a step that never comes back a layer boundary or a sensor offset? On a balloon that holds altitude, the balloon itself can check: it often recrosses the same air minutes later. Comparing readings on repeat crossings of the same level is the natural next test.
+- **RH clipped at 0 %.** Separating "dry air below the sensor's floor" from "humidity channel not reporting" needs to know whether the instrument can report values below zero.
+- **CHEESEHEAD** (NCAR/EOL ISS radiosondes, EOL 592.001), as an external radiosonde check without retuning.
