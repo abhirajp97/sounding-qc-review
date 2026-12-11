@@ -4,7 +4,7 @@ An offline Python tool that helps a reviewer decide **which parts of a weather b
 
 Built on conventional radiosondes, then run **unchanged** on long-duration WindBorne balloons. The transfer test is the headline: it shows which assumptions in a QC rule are really assumptions about *how the balloon flies* and *how the instrument reports*.
 
-**▶ [Example flight report](docs/reports/201701312230_d4ff29.html)** (standalone HTML, works offline; [all examples](docs/index.html)).
+**▶ [Example flight report](https://abhirajp97.github.io/sounding-qc-review/reports/201701312230_d4ff29.html)** (opens in the browser; [all examples](https://abhirajp97.github.io/sounding-qc-review/), also in [docs/](docs/) as standalone HTML that works offline).
 
 ---
 
